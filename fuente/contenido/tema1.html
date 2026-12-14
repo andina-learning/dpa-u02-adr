@@ -1,0 +1,622 @@
+      <!-- Cabecera sin lead: el propósito del tema va como párrafo (arquitecto, 2026-12-13, decisión A). -->
+      <header class="ova-screen__head" data-reveal>
+        <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
+        <h1 class="ova-screen__title">Arquitecturas de datos</h1>
+      </header>
+
+      <p data-reveal>El propósito de este primer tema es que usted pueda <strong>decidir qué arquitectura analítica corresponde a una necesidad concreta del negocio</strong> y sostener esa decisión con criterios verificables. No se trata de conocer tres nombres ―almacén, lago, <em>lakehouse</em>― sino de reconocer qué problema resuelve cada uno, qué renuncia impone y en qué condiciones su adopción se justifica. Este tema alimenta directamente el resultado de aprendizaje de la unidad, porque no es posible evaluar ni optimizar una arquitectura de datos sin comprender primero qué se está optimizando y para qué carga.</p>
+
+      <!-- ERRORES-ORIGEN F3 (no bloquea): primera mención de Kantu; el Word nunca presenta el caso. Va literal. -->
+      <p data-reveal>Vuelva al caso de Kantu. El reporte llega tarde, las áreas informan cifras diferentes y el costo aumentó. Formule una hipótesis para cada síntoma: programación o duración de las cargas, definiciones o cortes de la métrica, y consumo de cómputo o volumen leído. Indique qué evidencia revisaría antes de atribuir una causa o proponer una migración.</p>
+
+      <!-- Etiqueta dentro del párrafo: no es título ni recuadro (decisión C). -->
+      <p data-reveal><strong>Articulación con la unidad 1.</strong> Esta unidad no parte de una arquitectura abstracta: retoma las decisiones de persistencia construidas en la unidad 1 ―modelo relacional, alternativas NoSQL, persistencia vectorial, criterios de consistencia, disponibilidad, rendimiento y trazabilidad― y las somete a una nueva pregunta: ¿cómo se comporta esa decisión cuando aumentan el volumen, la concurrencia, la distribución y la exigencia de continuidad? Por ello, el punto de partida de cada diagnóstico debe ser el diseño de persistencia ya justificado y no la elección anticipada de infraestructura. El objetivo es escalar y optimizar sin perder de vista las decisiones y renuncias declaradas en la unidad 1.</p>
+
+      <!-- 1.1 · el numeral va escrito en el título de la sección y en el menú (arquitecto, 2026-12-13). -->
+      <section class="ua-seccion" id="tema1-1" data-reveal>
+        <h2 class="ua-seccion__titulo">1.1 <em>Data lakes</em> y <em>data warehouses</em></h2>
+      </section>
+
+      <p data-reveal>La diferencia entre un <em>data warehouse</em> y un <em>data lake</em> no debe reducirse a «datos estructurados frente a datos sin estructurar». La decisión depende también de cuándo se valida el esquema, qué cargas de trabajo predominan, cómo se gobiernan los datos, qué nivel de concurrencia se necesita, cómo evolucionan los modelos y qué costos de almacenamiento y cómputo se aceptan. Por ello, una arquitectura es pertinente cuando sus propiedades responden a requisitos verificables; no porque sea más moderna o flexible (Reis y Housley, 2022; Dehghani, 2022).</p>
+
+      <!-- Botón de ventana modal (catálogo, KIT-006). «Título del botón:» y «Texto de la ventana:» no se muestran; la
+           ventana lleva el título del botón (el Word no trae «Título de la ventana:»; capa editorial). Dentro de la
+           ventana, solo el párrafo etiquetado (decisión B). -->
+      <div class="ova-ventana" data-reveal>
+        <button class="ova-btn ova-btn--outline ova-ventana__boton" data-ova-modal-open="ventana-almacen-de-datos"><iconify-icon icon="mdi:card-text-outline"></iconify-icon> Almacén de datos</button>
+        <div class="ova-modal" id="ventana-almacen-de-datos"><div class="ova-modal__dialog">
+          <div class="ova-modal__head"><h3>Almacén de datos</h3><button class="ova-modal__close" data-ova-modal-close aria-label="Cerrar"><iconify-icon icon="mdi:close"></iconify-icon></button></div>
+          <div class="ova-modal__body">
+            <p>Un <strong>almacén de datos</strong> ―<em>data warehouse</em>― es un repositorio analítico que impone el esquema en el momento de la escritura: los datos se transforman, se validan y se estructuran antes de almacenarse, de modo que toda consulta posterior opera sobre información ya conformada.</p>
+          </div>
+          <div class="ova-modal__foot"><button class="ova-btn ova-btn--outline" data-ova-modal-close>Cerrar</button></div>
+        </div></div>
+      </div>
+
+      <p data-reveal>Su modelo habitual es dimensional: tablas de hechos que registran eventos medibles ―una línea de venta, un movimiento de inventario― y tablas de dimensión que describen el contexto de esos hechos ―producto, tienda, cliente, tiempo―.</p>
+      <p data-reveal>Esa organización, conocida como esquema en estrella, existe por una razón técnica concreta: permite que la mayoría de las consultas de negocio se resuelvan con una unión entre una tabla grande y varias pequeñas, patrón que los motores analíticos optimizan muy bien.</p>
+      <p data-reveal>Dos decisiones del modelado dimensional merecen atención porque se resuelven mal con frecuencia.</p>
+
+      <!-- Pestañas (catálogo, píldoras): «Pestaña N» no se muestra. Llamado: «Instrucción:» del Word. Sin icono en la
+           píldora (el Word no trae la nota «con icono»). -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Dos decisiones del modelado dimensional</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs ova-tabs--pildoras" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><strong>Grano de los hechos</strong></button>
+          <button class="ova-tabs__btn"><strong>Cambios en las dimensiones</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><p>La primera es el <strong>grano de la tabla de hechos</strong>, es decir, qué representa exactamente una fila. En un sistema de ventas, el grano puede definirse como una línea de comprobante que registra producto, tienda, instante, cantidad e importe, siempre que ese nivel de detalle esté disponible en la fuente y sea necesario para responder las preguntas analíticas previstas. La regla práctica es declarar el grano que permita responder dichas preguntas, verificando la disponibilidad del detalle y evaluando los costos de almacenamiento, retención y privacidad. Conservar el detalle facilita realizar agregaciones posteriores compatibles con la información registrada; en cambio, una agregación previa puede impedir reconstruir análisis que requieren datos descartados.</p></div>
+          <div class="ova-tabs__panel"><p>La segunda decisión es el tratamiento de los <strong>cambios en las dimensiones</strong>: cuando una tienda cambia de formato o un producto cambia de categoría, el sistema debe determinar si actualiza el valor existente o conserva las versiones históricas con sus respectivos rangos de vigencia. Esta última alternativa, conocida como dimensión lentamente cambiante de tipo 2, permite responder preguntas históricas, como cuánto vendió una tienda cuando todavía tenía el formato anterior, siempre que la fuente disponga de los datos necesarios y que su conservación esté justificada por los requisitos analíticos, de privacidad y de costo.</p></div>
+        </div>
+      </div>
+
+      <p data-reveal>Un <strong>lago de datos</strong> ―<em>data lake</em>― invierte el planteamiento: almacena los datos en su formato de origen sobre un sistema de almacenamiento de objetos barato y difiere el esquema al momento de la lectura. Su ventaja es la flexibilidad y el costo: admite telemetría, registros, texto, imágenes y tablas sin decidir de antemano cómo se consultarán. Su riesgo es igualmente conocido: sin catálogo, sin contratos de datos y sin propietarios definidos, el lago se degrada hasta volverse un depósito en el que nadie confía. La organización habitual por zonas ―una zona cruda que conserva el dato tal como llegó, una zona curada con datos limpios y conformados, y una zona de consumo con conjuntos listos para el negocio― existe precisamente para evitar esa degradación, y funciona solo si cada zona tiene reglas de entrada explícitas.</p>
+      <p data-reveal>Dehghani (2022) lleva ese argumento un paso más allá al sostener que el cuello de botella de las plataformas analíticas centralizadas no es técnico sino organizativo: cuando un único equipo debe conocer el significado de los datos de todos los dominios, la calidad se degrada; su propuesta consiste en devolver la propiedad del dato al dominio que lo genera, que responde por él como por un producto. Retenga la idea de propiedad por dominio, porque es la que sostiene los contratos de datos y reaparecerá en la unidad 3.</p>
+      <p data-reveal>Conviene detenerse en el componente que hace viable al lago como plataforma analítica: el <strong>formato de archivo columnar</strong>. A diferencia de un archivo de texto o de un formato orientado a filas, un archivo columnar agrupa los valores de una misma columna de manera contigua, lo que produce tres efectos concretos.</p>
+
+      <!-- Tarjetas conectadas - clara (catálogo): «Tarjeta N» no se muestra. EDITORIAL · iconos decorativos
+           (el Word no los pide). -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Tres efectos del formato de archivo columnar</h3>
+      <div class="ova-tarjetas ova-tarjetas--conectadas ova-tarjetas--claras" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:zip-box-outline"></iconify-icon></div>
+            <h4><strong>Mejor compresión</strong></h4>
+            <p>Primero, la compresión mejora de forma sustancial, porque valores del mismo tipo y del mismo dominio se repiten y se codifican con diccionarios o con codificación por repetición; en una tabla de ventas, la columna de canal tiene tres valores distintos en millones de filas.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:table-column"></iconify-icon></div>
+            <h4><strong>Lectura selectiva de columnas</strong></h4>
+            <p>Segundo, una consulta que necesita tres columnas de cuarenta lee únicamente esas tres, de modo que el volumen leído baja en proporción directa.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:chart-box-outline"></iconify-icon></div>
+            <h4><strong>Estadísticas por bloque de filas</strong></h4>
+            <p>Tercero, el archivo guarda estadísticas por bloque de filas ―valor mínimo, máximo y conteo de nulos por columna―, lo que permite descartar bloques completos sin abrirlos cuando no pueden contener el valor buscado.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ERRORES-ORIGEN F4 (no bloquea): tras «SELECT» se perdió lo que seguía (previsiblemente «SELECT *»); va literal,
+           sin completar. La cursiva accidental que el Word arrastra después de «SELECT» no se lleva (decisión G). -->
+      <p data-reveal>Estas tres propiedades explican por qué la misma consulta puede costar diez veces menos sobre el mismo dato con solo cambiar el formato de almacenamiento, y por qué proyectar SELECT  sobre una tabla analítica es una de las prácticas más caras que existen en la nube.</p>
+      <p data-reveal>Conviene aclarar aquí una confusión terminológica frecuente. <strong>ETL</strong> y <strong>ELT</strong> no son arquitecturas sino secuencias de trabajo: en la primera se transforma antes de cargar, en la segunda se carga primero y se transforma dentro del destino aprovechando su capacidad de cómputo. La segunda predominó en la última década porque el almacenamiento y el cómputo analítico se abarataron, pero introduce una obligación que muchos equipos omiten: si la transformación ocurre dentro del destino, la trazabilidad de esa transformación debe quedar registrada allí mismo, o se pierde la capacidad de explicar cómo se construyó una cifra.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Importante» (azul). Icono de la Nota del Word (signo de
+           admiración). EDITORIAL · el icono mdi concreto. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--importante">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-circle-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Importante</strong></h4>
+            <p>La discrepancia entre las cifras de marketing y finanzas en Kantu <strong>no se resuelve con tecnología</strong>. Casi siempre proviene de que cada área define la métrica de manera distinta: si «venta» incluye o no las notas de crédito, si se mide por fecha de emisión o de entrega, si considera el importe con o sin impuestos, y si incorpora las ventas anuladas dentro del mismo día. La arquitectura puede ayudar ―una capa de consumo única, con definiciones documentadas y una sola tabla de la que ambas áreas lean― pero la decisión sobre qué significa cada métrica corresponde al negocio y debe quedar escrita antes de construir nada. Un almacén impecable que alimenta dos definiciones distintas seguirá produciendo dos cifras distintas.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>El costo del almacenamiento introduce una decisión adicional que conviene tomar en el diseño y no cuando llega la factura: la <strong>clase de almacenamiento por antigüedad del dato</strong>. Los proveedores ofrecen niveles con precios muy distintos según la frecuencia de acceso esperada, y la diferencia entre el nivel estándar y los niveles de archivo puede ser de un orden de magnitud. En Kantu, la telemetría de la flota del año en curso se consulta con frecuencia, la del año anterior se consulta ocasionalmente para análisis de siniestralidad y la de hace tres años solo se conserva por obligación contractual. Definir una política que mueva automáticamente cada conjunto a la clase que le corresponde según su antigüedad reduce el gasto sin afectar a ningún usuario, siempre que se advierta un detalle: recuperar datos desde un nivel de archivo tiene un costo y una demora propios, de modo que la política debe declarar también cuánto tarda una consulta sobre datos antiguos. Prometer trazabilidad inmediata sobre información archivada es una forma frecuente y evitable de incumplimiento.</p>
+      <p data-reveal>La formulación clásica en dos niveles ―un lago que recibe todo y un almacén que sirve a la analítica de negocio― resolvió bien la década pasada y sigue siendo válida en muchos contextos, pero tiene tres costos que conviene reconocer.</p>
+
+      <!-- DESVIACIÓN DEL DI: el Word rotula «Tarjetas con foto»; con textos de 22 a 35 palabras y negrilla va «Tarjetas con foto y descripción» (arquitecto, 2026-12-13) -->
+      <!-- Tarjetas con foto y descripción (catálogo): foto arriba, nombre y texto debajo. «Tema:», «Tarjeta N ·» y
+           «Texto al pie:» no se muestran. Fotos del diseñador (02_img, 03_img, 04_img); texto alternativo literal de
+           Accesibilidad_imagenes.docx. Recorte 16:10 de cada foto: ova:extras, al final. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Tres costos de la formulación en dos niveles</h3>
+      <div class="ova-tarjetas ova-tarjetas--foto" data-reveal>
+        <div class="ova-tarjeta">
+          <img src="assets/img/curso/02_img_datosypersistenciaavanzada.webp" alt="Pasillo de un centro de datos con filas de racks de servidores a ambos lados e indicadores luminosos en los equipos." />
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Duplicación</strong></h4>
+            <p>El primero es la <strong>duplicación</strong>: los mismos datos viven en ambos lugares, se pagan dos veces y pueden divergir.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <img src="assets/img/curso/03_img_datosypersistenciaavanzada.webp" alt="Primer plano de una persona que utiliza una computadora portátil mientras escribe." />
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Desfase</strong></h4>
+            <p>El segundo es el <strong>desfase</strong>: entre que el dato llega al lago y aparece en el almacén transcurre el tiempo del proceso de carga, que es exactamente la demora que sufre Kantu.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <img src="assets/img/curso/04_img_datosypersistenciaavanzada.webp" alt="Profesional sentado frente a dos monitores con paneles de datos, gráficos de líneas y gráficos de barras." />
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Ruptura del linaje</strong></h4>
+            <p>El tercero es la <strong>ruptura del linaje</strong>: cuando un número del tablero resulta extraño, reconstruir su origen exige atravesar dos plataformas con herramientas distintas.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Estos tres costos son los que motivaron la propuesta que se examina en el siguiente subtema.</p>
+
+      <!-- Aviso sin rótulo en el Word: subtítulo con viñeta nivel 2 y texto corrido, sin recuadro (decisión C). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Para tener en cuenta</h3>
+      <p data-reveal>Al diseñar la capa analítica, distinga desde el inicio entre <strong>datos de origen</strong>, <strong>datos conformados</strong> y <strong>métricas de negocio</strong>. Los primeros se conservan sin modificar para poder reprocesar; los segundos aplican limpieza, tipado y unificación de catálogos; las terceras aplican reglas de negocio y deben tener una sola definición y un responsable con nombre. Esa separación es lo que permite responder «la cifra cambió porque cambió la regla, no el dato» ―o lo contrario― sin discutirlo en una reunión. Es también el punto donde esta unidad se conecta con el gobierno de datos que trabajará en la unidad 3.</p>
+
+      <p data-reveal>Para dimensionar el volumen con el que opera hoy una organización mediana en el Perú, conviene observar el flujo de comprobantes electrónicos del país, que constituye la columna vertebral de los datos de venta de cualquier <em>retail</em> formal.</p>
+
+      <!-- Bloque destacado - fondo claro (catálogo) · «Dato con evidencia», con su «Fuente:». Icono de la Nota del Word
+           (gráfico de barras). EDITORIAL · el icono mdi concreto. -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:chart-bar"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Dato con evidencia</strong></h4>
+            <p>La estadística de comprobantes de pago electrónicos de la SUNAT sirve como contexto nacional para comprender el crecimiento de los registros digitales. Sin embargo, este dato agregado no permite determinar directamente el volumen de operaciones de una cadena comercial mediana. Para dimensionar el caso de Kantu, es necesario estimar el número de transacciones y líneas por comprobante, los periodos de conservación de los registros y los patrones de consulta analítica. Estas variables permiten aproximar el volumen de datos que debe almacenar y procesar la organización, de acuerdo con sus operaciones y necesidades de análisis.</p>
+            <p class="ova-destacado__fuente"><strong>Fuente:</strong> Superintendencia Nacional de Aduanas y de Administración Tributaria (s. f.).</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>El siguiente pódcast presenta el contrato de datos entre quien produce y quien consume.</p>
+
+      <!-- Pódcast · portada por defecto (catálogo). Título, conductor e instrucción literales. Audio:
+           insumos/multimedia/01_pod_datosypersistenciaavanzada.mp3 → assets/audio/. Transcripción literal en el
+           desplegable, en un solo párrafo como en el Word; «Fin del pódcast» no se muestra. -->
+      <section class="ova-episodio" data-reveal>
+        <div class="ova-episodio__cabecera">
+          <div class="ova-episodio__portada"><iconify-icon icon="mdi:microphone-outline" aria-hidden="true"></iconify-icon></div>
+          <div><span class="ova-episodio__eyebrow">Pódcast</span><h3 class="ova-episodio__titulo">El contrato de datos entre quien produce y quien consume</h3><p class="ova-episodio__conductor">Con Universidad Andina del Cusco</p></div>
+        </div>
+        <p class="ova-llamado"><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el audio.</p>
+        <audio data-ova-plyr preload="metadata"><source src="assets/audio/01_pod_datosypersistenciaavanzada.mp3" type="audio/mpeg"></audio>
+        <details class="ova-episodio__transcripcion"><summary>Leer transcripción del pódcast</summary><div class="ova-episodio__texto">
+          <p>El proceso de carga falla en la madrugada y el tablero aparece vacío a las ocho de la mañana sin que nadie sepa por qué. Bienvenido al pódcast de Posgrados de la Universidad Andina Virtual. Usted va a conocer el contrato de datos entre quien produce y quien consume. Lo que declara, su ausencia y la recomendación profesional. Un contrato declara el esquema esperado, el significado de cada campo y las reglas de validez. Declara la frecuencia de actualización y el plazo máximo de llegada. ¿Qué ocurre cuando alguno de esos compromisos se incumple? Su ausencia produce un patrón reconocible. El equipo de origen cambia el nombre de un campo o el formato de una fecha. Con contrato, el cambio se detecta en la validación de entrada. El dato defectuoso se aísla en una zona de cuarentena. El tablero conserva la última versión válida con una marca de antigüedad. La recomendación profesional es que ningún conjunto de datos llegue a la zona curada sin validación de esquema. Y sin una regla explícita sobre qué hacer con los registros que la incumplen. Esa decisión pertenece al diseño de la arquitectura y no a la operación diaria. Su reto: elija un conjunto de datos que usted conozca. Verifique si llega a la zona curada con validación de esquema. Esto fue el pódcast de Posgrados de la Universidad Andina Virtual. Gracias por escucharnos.</p>
+        </div></details>
+      </section>
+
+      <p data-reveal>Antes de avanzar, fije el criterio que permite cerrar una decisión entre almacén y lago.</p>
+
+      <!-- Aviso sin rótulo en el Word: subtítulo con viñeta nivel 2 y texto corrido (decisión C). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Criterio de aceptación</h3>
+      <p data-reveal>Una capa analítica se considera aceptablemente diseñada cuando:</p>
+
+      <!-- Lista numerada básica (catálogo): la numeración es la automática del Word (1–5). -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Cada conjunto de datos publicado tiene un propietario, un grano declarado y una definición escrita de sus métricas.</li>
+        <li>Existe una zona que conserva el dato de origen sin transformar, que permite reprocesar cualquier resultado.</li>
+        <li>Cualquier cifra de un tablero puede rastrearse hasta las tablas y las reglas que la produjeron.</li>
+        <li>El desfase máximo entre el evento y su disponibilidad analítica está declarado por conjunto de datos y se cumple de forma medible.</li>
+        <li>El costo de almacenamiento y de consulta se puede atribuir por conjunto de datos o por área, de modo que una variación pueda explicarse.</li>
+      </ol>
+
+      <!-- 1.2 -->
+      <section class="ua-seccion" id="tema1-2" data-reveal>
+        <h2 class="ua-seccion__titulo">1.2 <em>Lakehouse</em>: principios, componentes y criterios de adopción</h2>
+      </section>
+
+      <p data-reveal>Un <em>lakehouse</em> combina capacidades propias de los lagos de datos con mecanismos que permiten administrar datos analíticos de forma más estructurada. Para evaluarlo conviene distinguir almacenamiento y cómputo, formatos de tabla, transacciones, evolución de esquema, particionado, metadatos e interoperabilidad. Su adopción debe justificarse frente a una necesidad concreta ―por ejemplo, integrar múltiples cargas analíticas sin duplicar innecesariamente los datos― y debe reconocer sus costos operativos y de gobierno (Armbrust et al., 2021; Reis y Housley, 2022).</p>
+      <p data-reveal>Armbrust et al. (2021) formularon el <em><strong>lakehouse</strong></em> como una arquitectura que combina el almacenamiento abierto y barato del lago con las capacidades de gestión y el rendimiento analítico del almacén. Su tesis es directa: si los archivos columnares abiertos ya ofrecen buena compresión y lectura selectiva, lo que falta para que un lago se comporte como un almacén es una <strong>capa de metadatos transaccionales</strong> que sepa qué archivos componen una tabla en cada momento.</p>
+
+      <!-- Bloque destacado - simple (catálogo) · «Idea clave». Sin icono. -->
+      <div class="ova-destacado ova-destacado--sin-icono" data-reveal>
+        <div>
+          <h4 class="ova-destacado__titulo"><strong>Idea clave</strong></h4>
+          <p>De esa capa se derivan todas las propiedades que se le atribuyen a la arquitectura, y comprender esa derivación evita tratarlas como magia.</p>
+        </div>
+      </div>
+
+      <p data-reveal>El mecanismo es el siguiente. Cada tabla mantiene un conjunto de archivos de metadatos que enumeran los archivos de datos vigentes, sus estadísticas y su esquema. Escribir no consiste en modificar archivos existentes, sino en agregar archivos nuevos y publicar una <strong>instantánea</strong> que los incluye; la publicación es una operación atómica sobre el catálogo.</p>
+      <p data-reveal>De ahí surgen, sin componentes adicionales, cuatro capacidades.</p>
+
+      <!-- Imagen con puntos interactivos (hotspots) (catálogo) · 01_inf del diseñador. Cada punto va sobre su número
+           dibujado (01–04); «Punto N», «Elemento:» y «Texto emergente:» no se muestran. Llamado: «Instrucción:» del
+           Word. Texto alternativo literal de Accesibilidad_imagenes.docx. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Cuatro capacidades del <em>lakehouse</em></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Pase el cursor sobre cada punto para conocer su contenido.</p>
+      <div class="ova-hotspots ova-hotspots--figura" data-reveal>
+        <div class="ova-hotspots__img">
+          <img src="assets/img/curso/01_inf_datosypersistenciaavanzada.webp" alt="Diagrama sobre las capacidades derivadas de la capa de metadatos transaccionales en sistemas de almacenamiento abierto, que incluye transaccionalidad, viaje en el tiempo, evolución de esquema y poda de archivos." />
+          <div class="ova-hotspot" style="left:39%; top:35.6%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">1</div><div class="ova-hotspot__tooltip"><strong>Transaccionalidad</strong> Un lector siempre ve una instantánea completa, nunca un estado intermedio.</div></div>
+          <div class="ova-hotspot" style="left:60.4%; top:35.6%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">2</div><div class="ova-hotspot__tooltip"><strong>Viaje en el tiempo</strong> Como las instantáneas anteriores siguen registradas, es posible consultar la tabla tal como estaba ayer, capacidad que resulta decisiva para auditar una cifra.</div></div>
+          <div class="ova-hotspot" style="left:39%; top:64%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">3</div><div class="ova-hotspot__tooltip"><strong>Evolución de esquema</strong> Sin reescribir los datos, porque el esquema vive en los metadatos y las columnas se identifican por un número interno y no por su posición.</div></div>
+          <div class="ova-hotspot" style="left:60.4%; top:63.7%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">4</div><div class="ova-hotspot__tooltip"><strong>Poda de archivos</strong> Las estadísticas por archivo permiten descartar de antemano los que no pueden contener el valor buscado, que es la razón por la cual una consulta bien diseñada lee una fracción del volumen total.</div></div>
+        </div>
+      </div>
+
+      <p data-reveal>Los formatos de tabla abiertos que implementan esta idea son varios. Apache Iceberg alcanzó la versión 1.11 en 2026 y su especificación v3 incorpora vectores de eliminación ―que registran las filas borradas sin reescribir el archivo completo―, linaje a nivel de fila y el tipo Variant para datos de forma cambiante. Delta Lake, en su cuarta generación, ofrece capacidades equivalentes con agrupamiento adaptativo. Apache Hudi y Apache Paimon atienden con mayor énfasis las cargas de actualización continua. La elección entre ellos es relevante, pero menos determinante que dos decisiones que los equipos suelen postergar: qué <strong>catálogo</strong> gobierna las tablas y qué <strong>motor de cómputo</strong> las consulta.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 1 con Nota y Fuente; Nota y Fuente sin cursiva (ova:extras, al final) -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 1</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Almacén de datos, lago y lakehouse: qué resuelve cada arquitectura y qué renuncia impone</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Aspecto</strong></th><th><strong>Almacén de datos</strong></th><th><strong>Lago de datos</strong></th><th><strong>Lakehouse</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Momento del esquema</td><td>En la escritura: el dato se conforma antes de almacenarse.</td><td>En la lectura: el dato se almacena tal como llega.</td><td>En la escritura para las tablas gestionadas, con evolución sin reescritura.</td></tr>
+            <tr><td>Formato y propiedad del dato</td><td>Formato interno del proveedor; el acceso depende del motor.</td><td>Archivos abiertos en almacenamiento de objetos, sin garantías transaccionales.</td><td>Archivos abiertos con una capa de metadatos que los declara como tabla.</td></tr>
+            <tr><td>Tipos de carga que atiende bien</td><td>Analítica de negocio con consultas conocidas y alta concurrencia.</td><td>Exploración, ciencia de datos, datos semiestructurados y crudos.</td><td>Analítica de negocio y exploración sobre el mismo almacenamiento.</td></tr>
+            <tr><td>Actualización y borrado de filas</td><td>Operación nativa y frecuente.</td><td>Requiere reescribir archivos o particiones completas.</td><td>Soportada mediante vectores de eliminación o reescritura selectiva.</td></tr>
+            <tr><td>Costo dominante</td><td>Cómputo y licenciamiento del motor, con almacenamiento caro.</td><td>Almacenamiento barato, con costo alto de consulta si el diseño es deficiente.</td><td>Almacenamiento barato con cómputo separado y facturado por uso.</td></tr>
+            <tr><td>Riesgo principal</td><td>Rigidez ante cambios y dependencia de un proveedor.</td><td>Degradación hacia un depósito sin catálogo ni confianza.</td><td>Complejidad operativa: catálogo, compactación y mantenimiento de tablas.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> La comparación describe el comportamiento característico de cada arquitectura; los productos concretos ofrecen variantes que pueden modificar alguno de estos rasgos.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de Armbrust et al. (2021), Reis y Housley (2022) y Apache Software Foundation (s. f.-a).</p>
+      </figure>
+
+      <p data-reveal>El <strong>catálogo</strong> es el componente que más se subestima. Es el registro que resuelve el nombre de una tabla en la ubicación de sus metadatos vigentes, y por lo tanto es quien arbitra las escrituras concurrentes y quien puede aplicar controles de acceso. Sin un catálogo compartido, dos motores que escriben la misma tabla pueden publicar instantáneas incompatibles. El ecosistema se movió hacia catálogos abiertos con interfaz estandarizada, que permiten que varios motores compartan las mismas tablas sin depender del catálogo interno de un proveedor. La consecuencia práctica para su organización es que la decisión de catálogo determina qué motores podrán leer y escribir sus tablas en el futuro, y por lo tanto es la que realmente ata o libera a un proveedor.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 2 con Nota y Fuente -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 2</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Componentes de una arquitectura lakehouse y decisión asociada</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Componente</strong></th><th><strong>Función</strong></th><th><strong>Qué decide el equipo al elegirlo</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Almacenamiento de objetos</td><td>Guardar los archivos de datos y de metadatos con durabilidad y costo bajo.</td><td>Región, redundancia, clases de almacenamiento y política de ciclo de vida por antigüedad del dato.</td></tr>
+            <tr><td>Formato de archivo columnar</td><td>Comprimir y permitir lectura selectiva de columnas y de rangos de filas.</td><td>Tamaño objetivo de archivo, codificación, compresión y estadísticas por archivo.</td></tr>
+            <tr><td>Formato de tabla abierto</td><td>Declarar qué archivos componen la tabla e implementar instantáneas y transacciones.</td><td>Capacidades disponibles para actualizar, borrar y evolucionar el esquema, y compatibilidad con los motores en uso.</td></tr>
+            <tr><td>Catálogo</td><td>Resolver nombres, arbitrar escrituras concurrentes y aplicar control de acceso.</td><td>Interoperabilidad entre motores y grado de dependencia respecto de un proveedor.</td></tr>
+            <tr><td>Motor de cómputo</td><td>Ejecutar las consultas y los procesos de transformación.</td><td>Separación entre cómputo y almacenamiento, escalado elástico y costo por consulta.</td></tr>
+            <tr><td>Mantenimiento de tablas</td><td>Compactar archivos pequeños, expirar instantáneas y reescribir manifiestos.</td><td>Frecuencia, ventana de ejecución y retención de versiones para viaje en el tiempo.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> El mantenimiento de tablas no es opcional: sin compactación periódica, el rendimiento y el costo de consulta se degradan de forma sostenida.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de Armbrust et al. (2021) y Apache Software Foundation (s. f.-a).</p>
+      </figure>
+
+      <p data-reveal>La adopción de esta arquitectura debe decidirse con criterios, no por tendencia.</p>
+
+      <!-- Comparativo (catálogo), neutro. En cada tarjeta, solo su párrafo (decisión B). -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Adoptar o no adoptar un <em>lakehouse</em></h3>
+      <div class="ova-vs" data-reveal>
+        <div class="ova-vs__card">
+          <span class="ova-vs__card-tag"><strong>Conviene adoptarla</strong></span>
+          <p>Cuando concurren varias de estas condiciones: existe duplicación significativa entre un lago y un almacén con costo y divergencia asociados; las cargas exigen actualizar o borrar filas sobre datos históricos ―por corrección contable o por obligación de supresión―; se requiere auditar cifras pasadas, lo que hace valiosa la consulta de versiones anteriores; conviven varios motores de cómputo sobre los mismos datos; o se busca reducir la dependencia del formato propietario de un proveedor.</p>
+        </div>
+        <div class="ova-vs__divider">VS</div>
+        <div class="ova-vs__card ova-vs__card--alt">
+          <span class="ova-vs__card-tag"><strong>Conviene no adoptarla</strong></span>
+          <p>Cuando el volumen analítico es moderado y un motor relacional bien indexado resuelve las consultas, cuando el equipo no puede sostener el mantenimiento de tablas, o cuando la organización tiene un único motor de consulta y ningún requisito de portabilidad.</p>
+        </div>
+      </div>
+
+      <p data-reveal>En este último caso, la migración agrega complejidad operativa sin beneficio observable.</p>
+
+      <!-- Aviso sin rótulo en el Word: subtítulo con viñeta nivel 2 y texto corrido (decisión C). En 1.1 el mismo
+           título trae rótulo y va en recuadro: es lo que pide el Word. -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Importante</h3>
+      <p data-reveal>El <em>lakehouse</em> <strong>traslada trabajo desde el proveedor hacia su equipo</strong>. Un almacén gestionado se encarga de la organización física de los datos; una arquitectura basada en tablas abiertas exige que alguien decida el tamaño objetivo de archivo, programe la compactación, expire las instantáneas antiguas y vigile el crecimiento de los metadatos. Ese trabajo es la contrapartida de la portabilidad y del menor costo de almacenamiento, y debe estar presupuestado en horas de un equipo con nombre y apellido antes de aprobar la migración. Una adopción que no contempla el mantenimiento produce, en pocos meses, tablas más lentas y más caras que el almacén que reemplazó.</p>
+
+      <p data-reveal>Una publicación cada cinco minutos produce 288 ejecuciones diarias. Si cada ejecución genera exactamente un archivo por partición activa, se producirán 288 archivos diarios por esa partición; con más escritores o particiones activas, el conteo aumenta. Estime y mida el número y el tamaño de los archivos para programar el mantenimiento.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Error frecuente» (rosado). Icono de la Nota del Word (equis en
+           un círculo). EDITORIAL · el icono mdi concreto. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--error">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:close-circle-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Error frecuente</strong></h4>
+            <p>En Kantu, los archivos pequeños son una hipótesis que debe contrastarse con el número y tamaño de objetos, las operaciones de lectura y el costo por consulta. Programe compactación cuando esas mediciones muestren un beneficio y vuelva a medir su efecto.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.3 -->
+      <section class="ua-seccion" id="tema1-3" data-reveal>
+        <h2 class="ua-seccion__titulo">1.3 Fundamentos de procesamiento <em>batch</em> y <em>streaming</em> en arquitecturas de datos</h2>
+      </section>
+
+      <p data-reveal><em>Batch</em> y <em>streaming</em> representan modelos de procesamiento diferentes. En <em>batch</em>, los datos se procesan en conjuntos definidos; en <em>streaming</em>, los eventos se incorporan y procesan de forma continua o en micro-lotes con baja latencia. La comparación debe considerar latencia, <em>throughput</em>, complejidad operativa, orden de los eventos, eventos tardíos e idempotencia.</p>
+
+      <!-- Bloque destacado - simple (catálogo) · «Idea clave». Sin icono. -->
+      <div class="ova-destacado ova-destacado--sin-icono" data-reveal>
+        <div>
+          <h4 class="ova-destacado__titulo"><strong>Idea clave</strong></h4>
+          <p>Por tanto, <em>streaming</em> no significa simplemente «más rápido»: es pertinente cuando el valor del negocio depende de procesar eventos dentro de una ventana temporal determinada (Kleppmann, 2017; Reis y Housley, 2022).</p>
+        </div>
+      </div>
+
+      <p data-reveal>El <strong>procesamiento por lotes</strong> opera sobre conjuntos delimitados de datos en ejecuciones programadas: toma todo lo ocurrido en una ventana ―una hora, un día―, lo transforma y publica el resultado. Su fortaleza no es la velocidad sino la <strong>reproducibilidad</strong>: como el conjunto de entrada está delimitado, la ejecución puede repetirse y debe producir el mismo resultado. Esa propiedad, la idempotencia, es la que permite reprocesar un periodo cuando se descubre un error de cálculo, y su ausencia es la causa de que muchos equipos teman tocar sus procesos históricos. Un proceso por lotes bien construido admite además el <strong>relleno histórico</strong>: reprocesar meses anteriores con la lógica corregida, sin duplicar resultados.</p>
+      <p data-reveal>El <strong>procesamiento por flujo</strong> trata los datos como una secuencia continua de eventos que se procesan a medida que llegan. Su representante de referencia es Apache Kafka, que organiza los eventos en tópicos divididos en particiones; dentro de una partición el orden está garantizado y cada consumidor avanza un desplazamiento propio.</p>
+      <p data-reveal>Tres consecuencias de diseño se derivan de esa estructura y conviene tenerlas presentes.</p>
+
+      <!-- Tarjetas con icono - izquierda (catálogo): «Tarjeta N» no se muestra. Iconos de las Notas del Word (flechas
+           en fila, reloj, sobre con flecha). EDITORIAL · el icono mdi concreto. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Tres consecuencias de diseño del procesamiento por flujo</h3>
+      <div class="ova-tarjetas" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:chevron-triple-right"></iconify-icon></div>
+            <h4><strong>El orden solo existe dentro de una partición</strong></h4>
+            <p>Si necesita procesar en orden todos los eventos de una tienda, la clave del evento debe ser la tienda, porque la clave determina la partición.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:clock-outline"></iconify-icon></div>
+            <h4><strong>La retención es una decisión explícita</strong></h4>
+            <p>El registro conserva los eventos durante el plazo configurado, y ese plazo define por cuánto tiempo puede reprocesarse un flujo.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__cuerpo">
+            <div class="ova-tarjeta__avatar ova-tarjeta__avatar--icono"><iconify-icon icon="mdi:email-arrow-right-outline"></iconify-icon></div>
+            <h4><strong>La entrega tiene semánticas distintas</strong></h4>
+            <p>Al menos una vez implica que un consumidor puede ver el mismo evento dos veces y debe ser idempotente; exactamente una vez es alcanzable, pero exige coordinación adicional y cuesta rendimiento.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Conviene mencionar el estado actual de la plataforma porque cambió recientemente de manera relevante. Apache Kafka 4.0, publicado en 2025, opera exclusivamente en modo KRaft y eliminó la dependencia de un servicio externo de coordinación, lo que reduce de dos a uno los sistemas que el equipo debe operar; incorporó además la nueva generación del protocolo de reequilibrio de consumidores, que evita las detenciones generalizadas que provocaban picos de retraso en despliegues grandes (Apache Software Foundation, s. f.-b). Para una organización como Kantu, la consecuencia práctica es que el costo operativo de sostener un flujo de eventos bajó, aunque no desapareció.</p>
+      <p data-reveal>El siguiente recurso ofrece una introducción al procesamiento de eventos y permite conectar <em>streaming</em>, particionado, persistencia de eventos y escalabilidad con las decisiones arquitectónicas de la unidad. Mientras lo observa, identifique tópico, partición y consumidor, y relaciónelos con orden y latencia. El recurso está en inglés.</p>
+
+      <!-- Video (catálogo) · Wikimedia Commons, enlace del Word (https://commons.wikimedia.org/wiki/File:What_is_Apache_Kafka.webm),
+           incrustado con el reproductor de Commons (?embedplayer=yes; precedente gov-u03-aca, arquitecto 2026-11-29).
+           «Instrucción:» y «Leyenda:» no se muestran; la leyenda va literal, sin «Video N.».
+           EDITORIAL · el title del iframe sale del título de la leyenda. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://commons.wikimedia.org/wiki/File:What_is_Apache_Kafka.webm?embedplayer=yes" title="What is Apache Kafka" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Fuente:</strong> The ASF. (2023, 8 de marzo). <em>What is Apache Kafka</em> [video]. Wikimedia Commons.
+        </figcaption>
+      </figure>
+
+      <!-- «Para reflexionar» sin rótulo en rojo: título y texto, no la pieza del catálogo (decisión D). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Para reflexionar</h3>
+      <p data-reveal>¿Qué diferencia existe entre almacenar datos para consulta y mantener un flujo de eventos que puede ser procesado por varios consumidores?</p>
+      <p data-reveal>Relacione el flujo de eventos con los criterios de latencia, <em>throughput</em>, orden y tolerancia a fallos trabajados en la unidad.</p>
+
+      <p data-reveal>La idempotencia merece un tratamiento operativo, porque se enuncia con facilidad y se implementa con descuido. Un proceso es idempotente cuando ejecutarlo dos veces sobre la misma entrada produce el mismo resultado que ejecutarlo una vez. En la práctica se logra de tres maneras, y conviene elegir una de forma consciente:</p>
+
+      <!-- Lista numerada con icono (catálogo): el número lo pone el componente. Iconos de la Nota del Word
+           (reemplazar, llave, lista de control). EDITORIAL · el icono mdi concreto. -->
+      <ol class="ova-numerada ova-numerada--icono" data-reveal>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">01</span><iconify-icon class="ova-numerada__icono" icon="mdi:file-replace-outline"></iconify-icon></div>
+          <p>Escribiendo el resultado con una operación que reemplaza la partición completa en lugar de agregar filas.</p>
+        </li>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">02</span><iconify-icon class="ova-numerada__icono" icon="mdi:key-outline"></iconify-icon></div>
+          <p>Asignando a cada registro una clave estable derivada del origen ―por ejemplo, el identificador del comprobante y el número de línea― y aplicando una operación de inserción o actualización sobre esa clave.</p>
+        </li>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">03</span><iconify-icon class="ova-numerada__icono" icon="mdi:format-list-checks"></iconify-icon></div>
+          <p>Registrando en una tabla de control qué ventanas ya fueron procesadas y omitiendo las repetidas.</p>
+        </li>
+      </ol>
+
+      <p data-reveal>La primera opción es la más simple y la que conviene por defecto en cargas analíticas; la segunda es la adecuada cuando los eventos llegan de forma continua; la tercera sirve como salvaguarda, no como mecanismo principal.</p>
+      <p data-reveal>El <strong>relleno histórico</strong> es la prueba de fuego de esa propiedad. Cuando se descubre que una regla de cálculo estuvo mal durante tres meses, el procedimiento correcto tiene cinco pasos:</p>
+
+      <!-- Ruta en zigzag - numerada (catálogo): «Paso N» no se muestra; el número lo pone el componente. En los pasos
+           1 y 2 la frase casi repite el título: literal. -->
+      <h4 class="ova-rotulo dpa-rotulo--normal" data-reveal>Relleno histórico en cinco pasos</h4>
+      <ol class="ova-ruta ova-ruta--texto" data-reveal>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">1</span>
+          <div class="ova-ruta__texto"><h4><strong>Corregir la lógica</strong></h4><p>Corregir la lógica y versionarla.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">2</span>
+          <div class="ova-ruta__texto"><h4><strong>Delimitar el periodo</strong></h4><p>Delimitar el periodo afectado.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">3</span>
+          <div class="ova-ruta__texto"><h4><strong>Ejecutar en paralelo</strong></h4><p>Ejecutar el proceso corregido sobre ese periodo en un entorno o en una tabla paralela.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">4</span>
+          <div class="ova-ruta__texto"><h4><strong>Comparar y explicar</strong></h4><p>Comparar los resultados nuevos con los anteriores y explicar las diferencias antes de publicarlas.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">5</span>
+          <div class="ova-ruta__texto"><h4><strong>Reemplazar y registrar</strong></h4><p>Recién entonces reemplazar el periodo en la tabla de consumo, registrando el cambio con su fecha y su motivo.</p></div>
+        </li>
+      </ol>
+
+      <p data-reveal>Omitir el cuarto paso es la causa habitual de que un área descubra por su cuenta que las cifras históricas cambiaron sin aviso, con el consiguiente deterioro de la confianza en la plataforma.</p>
+      <p data-reveal>Una distinción conceptual resulta decisiva para no equivocarse en los resultados: la diferencia entre el <strong>tiempo del evento</strong> y el <strong>tiempo de procesamiento</strong>. El primero es cuando ocurrió el hecho ―la venta se registró a las 19:58 en la tienda de Cusco―; el segundo es cuando el sistema lo recibió, que puede ser varios minutos después si el enlace de la tienda falló. Si agrega por tiempo de procesamiento, la venta aparecerá en la hora equivocada y los totales por hora no cuadrarán con los del sistema de caja. Agregar por tiempo del evento obliga a decidir cuánto esperar a los rezagados ―lo que se expresa mediante marcas de agua― y qué hacer con los que llegan después de cerrada la ventana: descartarlos, corregir el resultado publicado o registrarlos aparte.</p>
+      <p data-reveal>Esa decisión es del negocio, no del ingeniero, y debe quedar escrita.</p>
+      <p data-reveal>La siguiente tabla reúne los criterios para elegir entre ambos modos de procesamiento.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 3 con Nota y Fuente -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 3</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Procesamiento por lotes y por flujo: criterios de elección</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Criterio</strong></th><th><strong>Procesamiento por lotes</strong></th><th><strong>Procesamiento por flujo</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Latencia alcanzable</td><td>De minutos a horas, según la frecuencia de ejecución.</td><td>De segundos a pocos minutos, de forma continua.</td></tr>
+            <tr><td>Unidad de trabajo</td><td>Conjunto delimitado por una ventana de tiempo o por un lote de archivos.</td><td>Evento individual o micro-lote de eventos que llegan sin fin.</td></tr>
+            <tr><td>Reproceso y corrección</td><td>Reejecución directa de la ventana afectada, si el proceso es idempotente.</td><td>Requiere reprocesar desde un desplazamiento conservado, dentro del plazo de retención.</td></tr>
+            <tr><td>Manejo de datos rezagados</td><td>Se incorporan de forma natural en la siguiente ejecución.</td><td>Exige marcas de agua y una política explícita para los eventos tardíos.</td></tr>
+            <tr><td>Costo operativo</td><td>Menor: procesos programados, con una ventana de ejecución conocida.</td><td>Mayor: servicio permanente, monitoreo de retraso y gestión de estado.</td></tr>
+            <tr><td>Cuándo conviene</td><td>Tableros de gestión, cierres contables, cargas analíticas y modelos entrenados periódicamente.</td><td>Decisiones que se degradan en minutos: alertas de cadena de frío, control de fraude, reposición en campaña.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> Ambos modos coexisten habitualmente en la misma organización; la pregunta no es cuál adoptar, sino qué conjunto de datos justifica el costo del procesamiento continuo.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de Kleppmann (2017), Reis y Housley (2022) y Apache Software Foundation (s. f.-b).</p>
+      </figure>
+
+      <p data-reveal>Durante años se discutió la arquitectura que combinaba ambos caminos ―una ruta rápida aproximada y una ruta lenta exacta, con dos implementaciones de la misma lógica― frente a la alternativa de mantener una sola ruta basada en el registro de eventos. Hoy la discusión perdió parte de su filo porque las tablas abiertas admiten escritura continua y consulta analítica sobre el mismo almacenamiento, lo que reduce la necesidad de duplicar lógica. La recomendación profesional que le propongo, y la enuncio como recomendación, es evitar mantener dos implementaciones de la misma regla de negocio: la divergencia entre ambas es cuestión de tiempo y produce exactamente el tipo de discrepancia que Kantu ya sufre entre áreas.</p>
+
+      <!-- Etiqueta dentro del párrafo: no se separa como título (decisión C). -->
+      <p data-reveal><strong>Para tener en cuenta.</strong> En Kantu, las alertas de cadena de frío requieren una latencia compatible con la intervención logística. Para el reporte de ventas, confirme la hora de disponibilidad requerida y mida extracción, transformación y consulta. Aumentar la frecuencia del lote es una opción si el retraso proviene de la programación y existe capacidad para completarlo; no sustituye el diagnóstico de la demora.</p>
+      <p data-reveal>Para cerrar el tema, observe el efecto conjunto de las decisiones vistas sobre una tabla analítica concreta. El siguiente fragmento define la tabla de ventas de Kantu en un formato de tabla abierto, con su particionamiento y con el mantenimiento que la sostiene.</p>
+
+      <!-- Bloque de código (catálogo) · «Lenguaje:» y «Título:» no se muestran como etiqueta. Las líneas van tal como
+           vienen en la celda del Word (sin sangría). ERRORES-ORIGEN F5 (no bloquea): falta el paréntesis que cierra
+           «CREATE TABLE ventas.linea_venta (» antes de «USING iceberg»; va literal, sin corregir. -->
+      <h4 class="ova-rotulo dpa-rotulo--normal" data-reveal>Tabla de hechos de ventas en formato Iceberg</h4>
+      <figure class="ova-codigo" data-reveal>
+        <figcaption>SQL</figcaption>
+        <pre><code>-- Tabla de hechos de ventas en formato Iceberg
+-- Ejemplo para Spark SQL con el catálogo configurado como 'catalogo'.
+-- En Spark 3.x, habilite las extensiones SQL de Iceberg.
+CREATE TABLE ventas.linea_venta (
+comprobante_id string,
+linea int,
+tienda_id int,
+producto_id bigint,
+cantidad decimal(12,3),
+importe decimal(14,2),
+canal string,
+ocurrido_en timestamp, -- tiempo del evento
+ingresado_en timestamp -- tiempo de procesamiento
+USING iceberg
+PARTITIONED BY (days(ocurrido_en), tienda_id)
+TBLPROPERTIES (
+'write.target-file-size-bytes' = '134217728',
+'write.distribution-mode' = 'hash'
+);
+-- Mantenimiento periódico: compactar archivos pequeños.
+-- Verifique primero el catálogo, la tabla y la configuración.
+CALL catalogo.system.rewrite_data_files(
+table =&gt; 'ventas.linea_venta'
+);
+-- Retención de instantáneas:
+-- Defina la fecha de corte y la cantidad mínima de instantáneas
+-- que deben conservarse según la política de auditoría.
+-- Ejemplo ilustrativo: conservar las últimas 100 instantáneas
+-- y expirar las anteriores al 1 de enero de 2026.
+-- Ejecute solo después de validar la política de retención.
+CALL catalogo.system.expire_snapshots(
+table =&gt; 'ventas.linea_venta',
+older_than =&gt; TIMESTAMP '2026-01-01 00:00:00',
+retain_last =&gt; 100
+);</code></pre>
+      </figure>
+
+      <p data-reveal>Tres decisiones están condensadas en esas líneas y ninguna es cosmética. El particionamiento por día del evento y por tienda anticipa el predicado más frecuente de las consultas de Kantu. El tamaño objetivo de archivo de 128 MB evita el problema de los archivos pequeños descrito antes. Y las dos operaciones de mantenimiento son las que impiden que la tabla se degrade con el tiempo. Note además que se conservan ambas marcas temporales: sin ingresado_en resulta imposible auditar un rezago, y sin ocurrido_en los totales por hora no coincidirán con los del sistema de caja.</p>
+      <p data-reveal>Antes de pasar al siguiente tema, contraste su criterio con una situación acotada.</p>
+
+      <!-- Aviso sin rótulo en el Word: subtítulo con viñeta nivel 2 y texto corrido (decisión C). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Póngase a prueba</h3>
+      <p data-reveal>Suponga 30 días, 180 vehículos activos todo el día y un archivo por vehículo en cada ejecución de cinco minutos. Estime el número de archivos y proponga cómo reducir aperturas sin retrasar las alertas. Distinga el flujo de alertas de la publicación analítica por lotes.</p>
+      <p data-reveal>Escriba su respuesta antes de consultar la orientación.</p>
+
+      <!-- Botón de ventana modal (catálogo, KIT-006): la ventana lleva el título del botón (capa editorial); dentro,
+           solo el párrafo etiquetado (decisión B). -->
+      <div class="ova-ventana" data-reveal>
+        <button class="ova-btn ova-btn--outline ova-ventana__boton" data-ova-modal-open="ventana-orientacion-respuesta"><iconify-icon icon="mdi:card-text-outline"></iconify-icon> Orientación para contrastar su respuesta</button>
+        <div class="ova-modal" id="ventana-orientacion-respuesta"><div class="ova-modal__dialog">
+          <div class="ova-modal__head"><h3>Orientación para contrastar su respuesta</h3><button class="ova-modal__close" data-ova-modal-close aria-label="Cerrar"><iconify-icon icon="mdi:close"></iconify-icon></button></div>
+          <div class="ova-modal__body">
+            <p>12 ejecuciones por hora × 24 horas × 30 días × 180 vehículos = 1 555 200 archivos. Hay 129 600 particiones hora-vehículo y 12 archivos por partición. Compare agrupar la publicación, particionar por día y compactar; verifique número de archivos, tamaño, latencia de consulta y frescura de alertas.</p>
+          </div>
+          <div class="ova-modal__foot"><button class="ova-btn ova-btn--outline" data-ova-modal-close>Cerrar</button></div>
+        </div></div>
+      </div>
+
+      <p data-reveal>Hasta aquí ha decidido qué arquitectura sostiene la analítica y con qué modo de procesamiento se alimenta. Queda pendiente una pregunta que ya apareció dos veces y que determina el rendimiento real de cualquiera de estas arquitecturas: cómo se dividen y se distribuyen físicamente los datos. Ese es el objeto del segundo tema.</p>
+      <p data-reveal><strong>La decisión debe conservar la trazabilidad con la unidad 1:</strong> el modelo y los patrones de acceso que justificaron la persistencia elegida siguen siendo restricciones del diseño físico. Particionar o distribuir no reemplaza el modelo; lo adapta a escala y carga.</p>
+      <p data-reveal>El siguiente recurso permite observar cómo un esquema de datos evoluciona frente a necesidades de escala y operación, conectando el diseño lógico con decisiones de infraestructura. Su propósito es analizar los problemas que aparecen cuando un esquema de base de datos evoluciona y aumenta su volumen de información, identificando decisiones de diseño que afectan el almacenamiento, la eficiencia de las consultas y el mantenimiento. El recurso está en inglés y la grabación completa dura 1 hora, 8 minutos y 9 segundos; utilice los segmentos indicados en la actividad.</p>
+
+      <!-- Video (catálogo) · Wikimedia Commons, enlace del Word
+           (https://commons.wikimedia.org/wiki/File:Scaling_the_Wikimedia_database_schema.webm), con el reproductor de
+           Commons (?embedplayer=yes), igual que el anterior. EDITORIAL · el title del iframe sale del título de la leyenda. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://commons.wikimedia.org/wiki/File:Scaling_the_Wikimedia_database_schema.webm?embedplayer=yes" title="Scaling the Wikimedia database schema" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Fuente:</strong> Wikimedia Foundation. (2017, 10 de enero). <em>Scaling the Wikimedia database schema</em> [video]. Wikimedia Commons.
+        </figcaption>
+      </figure>
+
+      <p data-reveal>El siguiente botón presenta orientaciones para el estudio del video.</p>
+
+      <!-- Botón de ventana modal (catálogo, KIT-006), igual que los dos anteriores. -->
+      <div class="ova-ventana" data-reveal>
+        <button class="ova-btn ova-btn--outline ova-ventana__boton" data-ova-modal-open="ventana-orientaciones-estudio"><iconify-icon icon="mdi:card-text-outline"></iconify-icon> Orientaciones para el estudio</button>
+        <div class="ova-modal" id="ventana-orientaciones-estudio"><div class="ova-modal__dialog">
+          <div class="ova-modal__head"><h3>Orientaciones para el estudio</h3><button class="ova-modal__close" data-ova-modal-close aria-label="Cerrar"><iconify-icon icon="mdi:close"></iconify-icon></button></div>
+          <div class="ova-modal__body">
+            <p>Durante la visualización, identifique los problemas relacionados con tablas con gran número de filas, campos extensos, redundancia de información, consultas complejas y actualizaciones ineficientes. Relacione estos aspectos con los principios de diseño y evolución de esquemas estudiados en la unidad 2.</p>
+          </div>
+          <div class="ova-modal__foot"><button class="ova-btn ova-btn--outline" data-ova-modal-close>Cerrar</button></div>
+        </div></div>
+      </div>
+
+      <!-- Etiqueta dentro del párrafo (decisión C). -->
+      <p data-reveal><strong>Actividad de aplicación.</strong> Utilice estos aprendizajes como fundamento para desarrollar la actividad de aplicación de la unidad.</p>
+
+      <!-- Lista numerada básica (catálogo; decisión F): numeración automática del Word (1–3). La URL del ítem 1 va
+           literal y es enlace (arquitecto, 2026-12-13); se parte donde haga falta en celular (ova:extras). -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Visualice el video <em>Scaling the Wikimedia database schema</em>, de Wikimedia Foundation (2017), desde el minuto 3 hasta el minuto 23. Si no le es posible visualizar el video, consulte en su lugar las notas de la sesión (<a href="https://www.mediawiki.org/wiki/Wikimedia_Developer_Summit/2017/Scaling_the_Wikimedia_database_schema" target="_blank" rel="noopener">https://www.mediawiki.org/wiki/Wikimedia_Developer_Summit/2017/Scaling_the_Wikimedia_database_schema</a>), que contienen los apuntes y las estrategias abordadas durante la presentación; revise los apartados «Problems», «Problem 1: basic model over the years», «General strategies», «Partitioning» y «On string interning».</li>
+        <li>A partir del video o, alternativamente, de las notas, identifique los principales problemas relacionados con el crecimiento y la evolución de los esquemas de bases de datos, y analice las estrategias propuestas para abordarlos.</li>
+        <li>Con base en el video o las lecturas, identifique dos problemas que podrían aparecer en el caso de estudio de la asignatura. Para cada uno, proponga una alternativa de solución, justifique su elección y señale una métrica o evidencia técnica que permitiría evaluar su efectividad.</li>
+      </ol>
+
+      <p data-reveal>Tenga presente que las estrategias descritas corresponden a un contexto específico: su aplicación al caso de estudio debe justificarse según las características de los datos y las consultas previstas.</p>
+
+      <!-- «Para reflexionar» sin rótulo en rojo: título y texto (decisión D). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Para reflexionar</h3>
+      <p data-reveal>¿Cómo puede evolucionar el esquema de una base de datos para responder al crecimiento de los datos y de las consultas sin introducir redundancias innecesarias ni aumentar la complejidad del mantenimiento?</p>
+
+      <!-- Aviso sin rótulo en el Word: subtítulo con viñeta nivel 2 y texto corrido (decisión C). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Evidencia de aprendizaje</h3>
+      <p data-reveal>Entregue una ficha técnica breve con los problemas identificados, las alternativas propuestas, su justificación y las métricas que permitirían evaluar los resultados.</p>
+
+      <p data-reveal>Compruebe lo aprendido en este tema con la siguiente actividad.</p>
+
+      <!-- Clasificar (catálogo). Llamado: «Instrucción:» del Word. Las zonas llevan el nombre literal de cada categoría
+           (sin los dos puntos de la etiqueta); el banco va mezclado. EDITORIAL · los iconos de las zonas. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Procesamiento por lotes o por flujo</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Lleve cada elemento a la categoría que le corresponde.</p>
+      <div class="ova-dnd" data-reveal>
+        <div class="ova-dnd__bank">
+          <div class="ova-dnd__bank-title">Banco</div>
+          <button type="button" class="ova-dnd__item" data-ova-correct="lotes">De minutos a horas, según la frecuencia de ejecución</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="flujo">Evento individual o micro-lote de eventos que llegan sin fin</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="flujo">De segundos a pocos minutos, de forma continua</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="lotes">Reejecución directa de la ventana afectada, si el proceso es idempotente</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="lotes">Se incorporan de forma natural en la siguiente ejecución</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="flujo">Mayor: servicio permanente, monitoreo de retraso y gestión de estado</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="flujo">Exige marcas de agua y una política explícita para los eventos tardíos</button>
+          <button type="button" class="ova-dnd__item" data-ova-correct="lotes">Menor: procesos programados, con una ventana de ejecución conocida</button>
+        </div>
+        <div class="ova-dnd__zones">
+          <div class="ova-dnd__zone" data-ova-target="lotes"><h4><button type="button" class="ova-dnd__target"><iconify-icon icon="mdi:calendar-clock-outline" style="color:var(--c-acento);"></iconify-icon> <strong>Procesamiento por lotes</strong></button></h4><div class="ova-dnd__items"></div></div>
+          <div class="ova-dnd__zone" data-ova-target="flujo"><h4><button type="button" class="ova-dnd__target"><iconify-icon icon="mdi:waves-arrow-right" style="color:var(--c-info);"></iconify-icon> <strong>Procesamiento por flujo</strong></button></h4><div class="ova-dnd__items"></div></div>
+        </div>
+      </div>
+
+<!-- ova:extras -->
+<style>
+  /* Estilo propio de esta pantalla (andina/dpa-u02-adr · tema1). No toca el motor ni la piel.
+     Nota y Fuente de las tablas sin cursiva (pedido del cliente, 2026-11-23; el Word no las trae en cursiva) hasta
+     KIT-022 #9, como en gov-u01-irp y pae-u03-maa. */
+  .ova-apa-tabla__nota, .ova-apa-tabla__fuente { font-style: normal; }
+  /* Rótulo de pieza a peso normal: en el Word el valor de «Título:» / «Tema:» no va en negrilla (solo la etiqueta),
+     como en pae-u02-eaa, pae-u03-maa y dpa-u01-mep. */
+  .ova-rotulo.dpa-rotulo--normal { font-weight: 400; }
+  /* PARCHE · «Bloque destacado - simple» en celular: la regla general de celular de .ova-destacado (36px + 1fr) va
+     después de la de --sin-icono en motor/catalogo/catalogo.css (orden de reglas, líneas 464–470) y le devuelve la
+     columna del icono, que aquí no existe. Se quita cuando se corrija el motor. */
+  @media (max-width: 720px) { .ova-destacado--sin-icono { grid-template-columns: minmax(0, 1fr); } }
+  /* La URL de la actividad de 1.3 no cabe en una línea a 390 px: se parte donde haga falta. */
+  .ova-numerada--basica li { overflow-wrap: anywhere; }
+  /* «Tres costos…»: las fotos del diseñador son verticales (4:5) y la pieza las recorta a 16:10. Centrada, 03_img
+     pierde la frente de la persona y 04_img el monitor de arriba: se sube el encuadre de esas dos. 02_img queda centrada. */
+  .ova-tarjetas--foto > .ova-tarjeta:nth-child(2) > img { object-position: 50% 30%; }
+  .ova-tarjetas--foto > .ova-tarjeta:nth-child(3) > img { object-position: 50% 30%; }
+</style>

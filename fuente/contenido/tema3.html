@@ -1,0 +1,527 @@
+      <!-- Cabecera sin lead: el propósito del tema va como párrafo (C1). -->
+      <header class="ova-screen__head" data-reveal>
+        <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
+        <h1 class="ova-screen__title">Replicación y escalabilidad</h1>
+      </header>
+
+      <p data-reveal>El propósito de este tercer tema es que usted pueda <strong>decidir una estrategia de replicación coherente con los requisitos de disponibilidad del negocio y demostrar con mediciones que una arquitectura rinde lo que promete</strong>. Es el tema que cierra el resultado de aprendizaje de la unidad, porque evaluar y optimizar una arquitectura de datos supone precisamente eso: saber qué copiar, dónde y con qué garantías, y saber probar que la decisión funcionó.</p>
+
+      <!-- ERRORES-ORIGEN F3 (no bloquea): el caso de Kantu, que el Word nunca presenta. Va literal. -->
+      <p data-reveal>En Kantu quedan dos síntomas sin resolver. El primero es que durante el último Cyber Wow la plataforma de reportes dejó de responder mientras el canal de venta seguía operando: un mismo motor atendía la carga transaccional y la analítica, y la segunda desplazó a la primera. El segundo es que nadie en la organización sabe responder qué ocurriría si el nodo principal fallara a las once de la noche de un sábado de campaña: cuánto tiempo estaría fuera el servicio y cuántas ventas se perderían. Ambas preguntas se responden con lo que sigue.</p>
+
+      <!-- 3.1 · el numeral va escrito en el título de la sección y en el menú (C6). -->
+      <section class="ua-seccion" id="tema3-1" data-reveal>
+        <h2 class="ua-seccion__titulo">3.1 Estrategias de replicación y disponibilidad</h2>
+      </section>
+
+      <p data-reveal>La replicación debe analizarse como una decisión sobre continuidad y consistencia. La replicación síncrona reduce el riesgo de pérdida de datos confirmados, pero puede incrementar la latencia de escritura; la asíncrona puede mejorar el rendimiento y separar cargas de lectura, pero introduce la posibilidad de desfase entre réplicas. Por ello, la topología debe relacionarse con RPO, RTO, consistencia requerida, patrón de lectura y procedimiento de <em>failover</em>. Una réplica no es por sí sola una estrategia de recuperación: debe existir un mecanismo probado de detección, promoción y recuperación (Kleppmann, 2017; PostgreSQL Global Development Group, 2026b).</p>
+
+      <!-- Botón de ventana modal (catálogo, KIT-006). «Título del botón:» y «Texto de la ventana:» no se muestran; la
+           ventana lleva el título del botón (el Word no trae «Título de la ventana:»; C7, capa editorial). Dentro de la
+           ventana, solo el párrafo etiquetado (C2). Sin llamado (C7). -->
+      <div class="ova-ventana" data-reveal>
+        <button class="ova-btn ova-btn--outline ova-ventana__boton" data-ova-modal-open="ventana-replicar"><iconify-icon icon="mdi:card-text-outline"></iconify-icon> Replicar</button>
+        <div class="ova-modal" id="ventana-replicar"><div class="ova-modal__dialog">
+          <div class="ova-modal__head"><h3>Replicar</h3><button class="ova-modal__close" data-ova-modal-close aria-label="Cerrar"><iconify-icon icon="mdi:close"></iconify-icon></button></div>
+          <div class="ova-modal__body">
+            <p><strong>Replicar</strong> es mantener copias de los mismos datos en más de un nodo. Las razones para hacerlo son tres y conviene no confundirlas, porque cada una impone un diseño distinto: acercar los datos a quien los consulta para reducir latencia, sostener el servicio cuando un nodo falla, y repartir la carga de lectura entre varias máquinas. Kleppmann (2017) organiza las topologías posibles en tres familias, y esa clasificación sigue siendo la más útil para decidir.</p>
+          </div>
+          <div class="ova-modal__foot"><button class="ova-btn ova-btn--outline" data-ova-modal-close>Cerrar</button></div>
+        </div></div>
+      </div>
+
+      <p data-reveal>El siguiente recurso, en español, presenta un <em>proxy</em> para MySQL con funciones de enrutamiento, balanceo, estadísticas y detección de fallos, útil para discutir cómo una capa operativa modifica el comportamiento de una arquitectura de datos. Compare los requisitos y las métricas del caso; ProxySQL no sustituye la replicación ni su procedimiento de recuperación y no se propone como herramienta para ejecutar el ejemplo PostgreSQL.</p>
+
+      <!-- Video (catálogo) · Wikimedia Commons, enlace del Word
+           (https://commons.wikimedia.org/wiki/File:EsLibre2020_19S.P2.02_-_Javier_Jaramago_Fern%C3%A1ndez_-_Introducci%C3%B3n_a_ProxySQL.webm),
+           incrustado con el reproductor de Commons (?embedplayer=yes; C8), igual que los dos del tema 1.
+           «Instrucción:» y «Leyenda:» no se muestran; la leyenda va literal, sin «Video N.».
+           EDITORIAL · el title del iframe sale del título de la leyenda. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://commons.wikimedia.org/wiki/File:EsLibre2020_19S.P2.02_-_Javier_Jaramago_Fern%C3%A1ndez_-_Introducci%C3%B3n_a_ProxySQL.webm?embedplayer=yes" title="Introducción a ProxySQL" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Fuente:</strong> Congreso esLibre. (2020, 19 de septiembre). <em>Introducción a ProxySQL</em> [video; ponencia de Javier Jaramago Fernández]. Wikimedia Commons.
+        </figcaption>
+      </figure>
+
+      <!-- Etiqueta en negrilla dentro del párrafo: no se separa como título ni va en recuadro (C4, C5). -->
+      <p data-reveal><strong>Para reflexionar.</strong> ¿Qué problema de rendimiento o continuidad se pretende resolver y qué costo operativo introduce la capa adicional?</p>
+
+      <!-- DISEÑO: «Cierre de aprendizaje» no trae rótulo de componente y viene en negrilla en renglón propio: subtítulo
+           con viñeta nivel 2 y texto corrido (C3 por analogía; de corrido, a confirmar). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Cierre de aprendizaje</h3>
+      <p data-reveal>Compare la solución presentada con la arquitectura del caso y determine qué requisito, métrica y criterio de aceptación justificarían incorporar una capa semejante.</p>
+
+      <p data-reveal>La topología de <strong>un solo líder</strong> designa un nodo que recibe todas las escrituras y las propaga a sus seguidores, que solo atienden lecturas. Su límite es igualmente claro: la capacidad de escritura es la de una sola máquina, y la caída del líder exige una promoción que toma tiempo. En PostgreSQL, el mecanismo se apoya en el registro de transacciones, que se transmite de manera continua al seguidor; el motor admite además replicación lógica, que transmite cambios a nivel de fila y permite replicar solo algunas tablas o hacia versiones distintas.</p>
+
+      <!-- Bloque destacado - simple (catálogo) · «Idea clave». Sin icono. Solo el párrafo etiquetado (C2). -->
+      <div class="ova-destacado ova-destacado--sin-icono" data-reveal>
+        <div>
+          <h4 class="ova-destacado__titulo"><strong>Idea clave</strong></h4>
+          <p>Es el modelo por defecto de los motores relacionales y la elección correcta en la enorme mayoría de los sistemas transaccionales, porque conserva un único punto de ordenamiento de las escrituras y con ello evita los conflictos.</p>
+        </div>
+      </div>
+
+      <p data-reveal>La topología de <strong>varios líderes</strong> admite escrituras en más de un nodo, habitualmente uno por región o por centro de datos. Resuelve la latencia de escritura en despliegues geográficamente distribuidos y permite seguir operando localmente cuando el enlace entre regiones se corta, pero introduce el problema que la primera topología evitaba: dos escrituras concurrentes sobre el mismo dato en nodos distintos producen un conflicto que alguien debe resolver, y ninguna resolución automática es correcta en todos los dominios. La topología <strong>sin líder</strong> distribuye lecturas y escrituras entre todos los nodos y decide por quórum: una escritura se considera exitosa cuando la confirman ciertos nodos y una lectura consulta a varios y reconcilia las respuestas. Ofrece alta disponibilidad de escritura a cambio de trasladar la resolución de conflictos y la consistencia a la aplicación.</p>
+      <p data-reveal>La segunda decisión, ortogonal a la anterior, es si la replicación es <strong>síncrona</strong> o <strong>asíncrona</strong>.</p>
+
+      <!-- Comparativo (catálogo), neutro. En cada tarjeta, solo su párrafo (C2). -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Replicación síncrona y asíncrona</h3>
+      <div class="ova-vs" data-reveal>
+        <div class="ova-vs__card">
+          <span class="ova-vs__card-tag"><strong>Replicación síncrona</strong></span>
+          <p>El líder confirma la escritura al cliente solo después de que el seguidor la registró; garantiza que no se pierda ninguna transacción confirmada, a costa de que la latencia de escritura incluya el viaje de red y de que la caída del seguidor detenga las escrituras si no se prevé una degradación.</p>
+        </div>
+        <div class="ova-vs__divider">VS</div>
+        <div class="ova-vs__card ova-vs__card--alt">
+          <span class="ova-vs__card-tag"><strong>Replicación asíncrona</strong></span>
+          <p>El líder confirma de inmediato y propaga después; es más rápida y tolerante, pero admite que un fallo del líder pierda las transacciones aún no propagadas.</p>
+        </div>
+      </div>
+
+      <p data-reveal>Esa pérdida tiene un nombre y una magnitud que la organización debe aceptar por escrito.</p>
+
+      <!-- Aviso sin rótulo en el Word: subtítulo con viñeta nivel 2 y texto corrido, sin recuadro (C3). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Importante</h3>
+      <p data-reveal>Los objetivos de continuidad se expresan con dos números y ninguno es técnico: el <strong>objetivo de tiempo de recuperación</strong>, que es cuánto puede estar el servicio fuera, y el <strong>objetivo de punto de recuperación</strong>, que es cuántos datos puede perder la organización medidos en tiempo. Para el canal de venta de Kantu en campaña, un objetivo de punto de recuperación de cinco minutos significa aceptar la pérdida de las ventas de cinco minutos en el peor escenario, lo que en Cyber Wow equivale a una cifra concreta que el negocio puede calcular. Estos dos números los fija la dirección, no el área de tecnología, y de ellos se deriva la topología: si el objetivo de pérdida es cero, la replicación debe ser síncrona y el costo en latencia debe asumirse. Una arquitectura que no puede enunciar sus dos números no tiene una estrategia de disponibilidad: tiene una expectativa.</p>
+
+      <p data-reveal>Las réplicas de lectura resuelven con elegancia el primer síntoma de Kantu, pero introducen una familia de anomalías que conviene anticipar porque se manifiestan como defectos incomprensibles para el usuario.</p>
+
+      <!-- DESVIACIÓN DEL DI: el Word rotula «Tarjetas con foto»; con textos al pie de 33 y 20 palabras en las dos primeras
+           va «Tarjetas con foto y descripción», las tres con la misma pieza (C16, arquitecto 2026-12-13) -->
+      <!-- Tarjetas con foto y descripción (catálogo): foto arriba, nombre y texto debajo. «Tema:», «Tarjeta N ·» y
+           «Texto al pie:» no se muestran; los enlaces de Drive tampoco (C14). Fotos del diseñador (05_img, 06_img, 07_img).
+           Texto alternativo: 06_img y 07_img, literal de Accesibilidad_imagenes.docx. 05_img: ERRORES-ORIGEN F1 (Detiene,
+           abierto: el texto de su fila describe otra imagen) → marca fija con data-ova-alt-pendiente; la foto sí va.
+           Recorte 16:10 de cada foto: ova:extras, al final. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Tres anomalías de lectura en réplicas</h3>
+      <div class="ova-tarjetas ova-tarjetas--foto" data-reveal>
+        <div class="ova-tarjeta">
+          <img src="assets/img/curso/05_img_datosypersistenciaavanzada.webp" alt="Texto alternativo pendiente del archivo de accesibilidad" data-ova-alt-pendiente />
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Lectura de la propia escritura</strong></h4>
+            <p>Un usuario actualiza su dirección, la pantalla siguiente lee de una réplica que aún no recibió el cambio y muestra el dato anterior; el usuario concluye que el sistema perdió su información.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <img src="assets/img/curso/06_img_datosypersistenciaavanzada.webp" alt="Persona con un celular que presenta un cupón de descuento con código QR, frente a una computadora portátil con una tienda en línea." />
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Lectura monótona</strong></h4>
+            <p>Dos consultas consecutivas caen en réplicas con distinto retraso y el usuario ve que un dato retrocede en el tiempo.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <img src="assets/img/curso/07_img_datosypersistenciaavanzada.webp" alt="Persona interactuando con una pantalla táctil que contiene datos digitales, relacionada con el análisis de dos hechos vinculados que se presentan en orden invertido." />
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Prefijo consistente</strong></h4>
+            <p>Dos hechos relacionados se observan en orden invertido.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Las tres tienen soluciones conocidas ―dirigir a la réplica principal las lecturas posteriores a una escritura del mismo usuario durante una ventana, fijar la sesión a una misma réplica, o esperar a que la réplica alcance el punto de la escritura― y todas deben decidirse en el diseño, porque descubrirlas en producción cuesta mucho más.</p>
+      <p data-reveal>Para lectura de la propia escritura, mantenga la lectura en el líder hasta comprobar que la réplica alcanzó el punto de confirmación requerido, o espere explícitamente ese punto. Para lectura monótona, preserve el avance observado por la sesión aun si cambia de réplica. Una ventana fija es una aproximación que debe justificarse con el retraso medido.</p>
+      <p data-reveal>La conmutación ante el fallo del líder admite un procedimiento que conviene tener escrito y ensayado, porque durante un incidente nadie lo improvisa bien.</p>
+
+      <!-- Acordeón (catálogo): «Ítem N» no se muestra. El título de cada franja es el del Word, con su «Paso N.» (es parte
+           del título en negrilla, no una marca; el párrafo que sigue remite a «el paso 4»). Llamado: «Instrucción:» del
+           Word. La primera franja abierta al cargar, como el ejemplo de la pieza. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Procedimiento de conmutación ante el fallo del líder</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Despliegue cada sección para conocer su contenido.</p>
+      <div class="ova-acordeon" data-reveal>
+        <div class="ova-acordeon__item is-open">
+          <button class="ova-acordeon__head"><span><strong>Paso 1. Detectar el fallo</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner">Detectar el fallo con un criterio explícito ―tantos intentos fallidos durante tantos segundos―, evitando promociones por una interrupción momentánea de la red.</div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Paso 2. Aislar al antiguo líder</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner">Aislar al antiguo líder para que no siga aceptando escrituras; este es el punto crítico, porque un líder que revive y sigue recibiendo tráfico produce la situación conocida como cerebro dividido, en la que dos nodos aceptan escrituras divergentes.</div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Paso 3. Promover al seguidor</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner">Seleccionar al seguidor con menor retraso y promoverlo.</div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Paso 4. Redirigir a los clientes</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner">Redirigir a los clientes mediante el mecanismo previsto, que debe estar probado.</div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Paso 5. Reincorporar el nodo anterior</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner">Reincorporar al nodo anterior como seguidor, lo que puede exigir rehacer su copia.</div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Paso 6. Registrar y contrastar</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner">Registrar cuánto se perdió y cuánto duró la interrupción, y contrastarlo con los objetivos declarados.</div></div>
+        </div>
+      </div>
+
+      <p data-reveal>Un equipo que nunca ejecutó estos pasos en un simulacro descubrirá durante el incidente que el paso 4 depende de un cambio de configuración que nadie tiene autorizado.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 6 con Nota y Fuente; Nota y Fuente sin cursiva (ova:extras, al final; C9).
+           ERRORES-ORIGEN F6 (no bloquea): la Nota dice «Las dos primeras columnas describen topologías» y la tabla tiene
+           tres filas de topologías y una cuarta de modo de propagación; va literal, sin corregir. -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 6</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Topologías de replicación: qué resuelven y qué exigen</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Topología</strong></th><th><strong>Qué resuelve bien</strong></th><th><strong>Qué exige a cambio</strong></th><th><strong>Caso representativo en Kantu</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Un líder con seguidores</td><td>Disponibilidad ante fallo del nodo principal y reparto de la carga de lectura.</td><td>Gestión del retraso de réplica, procedimiento de promoción probado y manejo de anomalías de lectura.</td><td>Derivar los reportes de gestión a una réplica con desfase tolerado declarado.</td></tr>
+            <tr><td>Varios líderes</td><td>Escrituras locales con baja latencia en despliegues multirregión y operación durante cortes de enlace.</td><td>Política de resolución de conflictos definida por el negocio para cada tipo de dato.</td><td>No aplica: la operación es nacional y no justifica la complejidad añadida.</td></tr>
+            <tr><td>Sin líder, por quórum</td><td>Alta disponibilidad de escritura y tolerancia a la caída de varios nodos.</td><td>Reconciliación de versiones y comprensión del quórum en la aplicación que consulta.</td><td>Eventualmente, el almacenamiento de telemetría de alto volumen y baja criticidad.</td></tr>
+            <tr><td>Replicación síncrona</td><td>Ausencia de pérdida de transacciones confirmadas.</td><td>Latencia de escritura mayor y política explícita ante la caída del seguidor.</td><td>Registro de ventas durante campañas, si la dirección fija pérdida nula.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> Las dos primeras columnas describen topologías; la última fila describe un modo de propagación que puede combinarse con la primera topología.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de Kleppmann (2017) y PostgreSQL Global Development Group (2026b).</p>
+      </figure>
+
+      <p data-reveal>La distribución geográfica agrega una restricción física que ninguna arquitectura elimina: la latencia de la red tiene un piso determinado por la distancia. Una escritura que debe confirmarse en una región distante paga ese viaje en cada operación, y por eso la replicación síncrona entre regiones lejanas rara vez es compatible con una carga transaccional intensa. Las combinaciones que funcionan en la práctica son dos: replicación síncrona dentro de una misma región, entre zonas separadas, para sostener el objetivo de pérdida nula ante la caída de un centro de datos; y replicación asíncrona hacia una región remota, para recuperación ante desastre, con un objetivo de pérdida declarado en minutos. Para una organización peruana con operación nacional, la primera combinación es casi siempre la adecuada, y la segunda se justifica según el apetito de riesgo de la dirección.</p>
+
+      <!-- Aviso sin rótulo en el Word: subtítulo con viñeta nivel 2 y texto corrido (C3). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Para tener en cuenta</h3>
+      <p data-reveal>Una réplica no es un respaldo. La replicación propaga fielmente todo lo que ocurre en el líder, incluido un borrado accidental o una migración defectuosa, que llegará al seguidor en segundos. El respaldo, en cambio, permite volver a un estado anterior. Mantenga ambos, y ―esto es lo que suele faltar― <strong>pruebe la restauración periódicamente</strong>: un respaldo que nunca se restauró es una hipótesis, no una garantía. La misma disciplina vale para la promoción del seguidor: si el procedimiento de conmutación no se ensayó, su duración real durante un incidente será varias veces la estimada.</p>
+
+      <!-- 3.2 -->
+      <section class="ua-seccion" id="tema3-2" data-reveal>
+        <h2 class="ua-seccion__titulo">3.2 Evaluación y optimización del rendimiento bajo diferentes cargas de trabajo</h2>
+      </section>
+
+      <p data-reveal>La optimización profesional parte de una línea base y no de una percepción subjetiva de lentitud. Conviene observar al menos latencia, <em>throughput</em>, concurrencia y consumo de recursos, y reportar percentiles como p50, p95 y p99 cuando la distribución de tiempos no es uniforme. El procedimiento debe seguir una cadena verificable: caracterizar la carga, formular una hipótesis, medir, intervenir, repetir la prueba y comparar resultados. Una mejora solo es defendible cuando se demuestra bajo una carga representativa y con un criterio de aceptación previamente definido (Kleppmann, 2017; Reis y Housley, 2022).</p>
+      <p data-reveal>Evaluar el rendimiento exige, antes que herramientas, una definición de qué se considera aceptable. Esa definición se expresa como un objetivo de nivel de servicio sobre una métrica y una ventana: por ejemplo, que el percentil 95 del tiempo de respuesta de la consulta de estado de pedido se mantenga por debajo de 400 ms durante el horario comercial, medido sobre la carga real. Tres elementos de esa formulación son deliberados. Se usa un <strong>percentil</strong> y no un promedio, porque el promedio describe a un usuario que no existe y oculta a quienes sufren el problema. Se acota una <strong>ventana</strong>, porque el comportamiento en campaña difiere del de un martes cualquiera. Y se nombra una <strong>operación concreta</strong>, porque un sistema no tiene un rendimiento único sino uno por carga.</p>
+      <p data-reveal>La segunda condición es caracterizar las cargas, que en Kantu son al menos tres y compiten por los mismos recursos.</p>
+
+      <!-- Pestañas (catálogo, píldoras), como en el tema 1: «Pestaña N» no se muestra. Llamado: «Instrucción:» del Word.
+           Sin icono en la píldora (el Word no trae la nota «con icono»). -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Tres cargas que compiten por los mismos recursos</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs ova-tabs--pildoras" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><strong>Transaccional</strong></button>
+          <button class="ova-tabs__btn"><strong>Analítica</strong></button>
+          <button class="ova-tabs__btn"><strong>De flujo</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><p>La carga <strong>transaccional</strong> consiste en muchas operaciones pequeñas con alta concurrencia y baja tolerancia a la latencia.</p></div>
+          <div class="ova-tabs__panel"><p>La carga <strong>analítica</strong> consiste en pocas consultas que recorren grandes volúmenes y toleran segundos o minutos.</p></div>
+          <div class="ova-tabs__panel"><p>La carga de <strong>flujo</strong> es continua, sostenida y sensible al retraso acumulado.</p></div>
+        </div>
+      </div>
+
+      <p data-reveal>Ejecutar las tres sobre el mismo motor y los mismos recursos es exactamente lo que produjo la caída de los reportes durante el Cyber Wow: una consulta analítica que recorre cientos de millones de filas desaloja de la memoria las páginas que la carga transaccional necesitaba, y el efecto se percibe como una lentitud general sin causa aparente.</p>
+
+      <!-- Aviso sin rótulo en el Word: subtítulo con viñeta nivel 2 y texto corrido (C3). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Importante</h3>
+      <p data-reveal>El comportamiento de un sistema bajo carga <strong>no es lineal</strong>. Mientras la utilización de un recurso se mantiene moderada, aumentar la carga aumenta la latencia de forma casi proporcional; pero al acercarse a la saturación, la espera en cola crece de manera abrupta y un incremento pequeño de tráfico multiplica el tiempo de respuesta. Esta es la razón por la cual un sistema que funcionó bien durante meses colapsa en una campaña que solo duplicó el tráfico. La consecuencia práctica es que el objetivo de utilización es tan importante como el objetivo de latencia: dimensionar para operar cerca del límite equivale a garantizar que el primer pico de demanda se convierta en incidente.</p>
+
+      <p data-reveal>En un sistema estable, la ley de Little relaciona solicitudes medias dentro del sistema, tasa media de llegada y tiempo medio de permanencia: L = λ × W. Con 520 solicitudes/s y 0,04 s de permanencia media, L = 20,8 solicitudes; con 0,08 s, L = 41,6. Estas cifras incluyen trabajo en servicio y en espera dentro del límite elegido. No determinan por sí solas el número de conexiones: mida servicio, colas y recursos para dimensionarlo; no sustituya W por un percentil.</p>
+      <p data-reveal>De esa misma relación se desprende una recomendación operativa contraintuitiva: <strong>limitar la concurrencia suele mejorar el tiempo de respuesta</strong>. Un motor relacional atendiendo trescientas conexiones activas sobre ocho núcleos dedica una parte creciente del trabajo a alternar entre procesos y a disputar bloqueos; con un agrupador de conexiones que mantenga, por ejemplo, entre veinte y cuarenta conexiones activas y encole el resto, el trabajo útil aumenta y el percentil 95 baja, aunque a primera vista parezca que se está restringiendo el servicio. Esta es una de las intervenciones de mejor relación entre costo y efecto en plataformas de tamaño medio, y casi siempre precede a cualquier discusión sobre ampliar la máquina.</p>
+      <p data-reveal>Con el objetivo definido y las cargas caracterizadas, la evaluación sigue un procedimiento de siete pasos que resiste la presión de una campaña.</p>
+
+      <!-- Listado de pasos con tarjetas (catálogo): «Título:» y «Paso N» no se muestran; el número lo pone la pieza. Siete
+           pasos (la guía de la pieza habla de 2 a 4): gana el rótulo del Word (C13). Iconos de las Notas del Word (regla
+           de medir, mezcla de piezas, gráfico ascendente, lupa, bombilla, flechas circulares, verificación).
+           EDITORIAL · el icono mdi concreto. Sin llamado: la pieza no es interactiva. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Siete pasos para evaluar el rendimiento</h3>
+      <div class="ova-escenas" data-reveal>
+        <div class="ova-escena">
+          <div class="ova-escena__marca"><span class="ova-escena__num">01</span><span class="ova-escena__icono"><iconify-icon icon="mdi:ruler"></iconify-icon></span></div>
+          <div><h3 class="ova-escena__titulo"><strong>Establezca la línea base</strong></h3><p class="ova-escena__texto">Establezca la <strong>línea base</strong> midiendo el estado actual sobre la carga real, con percentiles, durante una ventana representativa.</p></div>
+        </div>
+        <div class="ova-escena">
+          <div class="ova-escena__marca"><span class="ova-escena__num">02</span><span class="ova-escena__icono"><iconify-icon icon="mdi:puzzle-outline"></iconify-icon></span></div>
+          <div><h3 class="ova-escena__titulo"><strong>Construya un perfil de prueba</strong></h3><p class="ova-escena__texto">Construya un <strong>perfil de prueba</strong> que reproduzca la mezcla real de operaciones y su proporción, sobre datos de volumen y distribución equivalentes a producción; una prueba con diez mil filas no dice nada sobre cuarenta millones.</p></div>
+        </div>
+        <div class="ova-escena">
+          <div class="ova-escena__marca"><span class="ova-escena__num">03</span><span class="ova-escena__icono"><iconify-icon icon="mdi:chart-line"></iconify-icon></span></div>
+          <div><h3 class="ova-escena__titulo"><strong>Ejecute una prueba de carga creciente</strong></h3><p class="ova-escena__texto">Ejecute una prueba de carga creciente hasta identificar el punto en que la latencia deja de comportarse linealmente, que es la capacidad real del sistema.</p></div>
+        </div>
+        <div class="ova-escena">
+          <div class="ova-escena__marca"><span class="ova-escena__num">04</span><span class="ova-escena__icono"><iconify-icon icon="mdi:magnify"></iconify-icon></span></div>
+          <div><h3 class="ova-escena__titulo"><strong>Identifique el recurso saturado</strong></h3><p class="ova-escena__texto">Identifique el recurso saturado observando utilización, saturación y errores en cada componente ―procesador, entrada y salida, memoria, conexiones, bloqueos, red―.</p></div>
+        </div>
+        <div class="ova-escena">
+          <div class="ova-escena__marca"><span class="ova-escena__num">05</span><span class="ova-escena__icono"><iconify-icon icon="mdi:lightbulb-outline"></iconify-icon></span></div>
+          <div><h3 class="ova-escena__titulo"><strong>Formule una hipótesis y aplique un cambio</strong></h3><p class="ova-escena__texto">Formule <strong>una</strong> hipótesis y aplique <strong>un</strong> cambio.</p></div>
+        </div>
+        <div class="ova-escena">
+          <div class="ova-escena__marca"><span class="ova-escena__num">06</span><span class="ova-escena__icono"><iconify-icon icon="mdi:autorenew"></iconify-icon></span></div>
+          <div><h3 class="ova-escena__titulo"><strong>Vuelva a medir</strong></h3><p class="ova-escena__texto">Vuelva a medir en las mismas condiciones y compare contra la línea base.</p></div>
+        </div>
+        <div class="ova-escena">
+          <div class="ova-escena__marca"><span class="ova-escena__num">07</span><span class="ova-escena__icono"><iconify-icon icon="mdi:check-circle-outline"></iconify-icon></span></div>
+          <div><h3 class="ova-escena__titulo"><strong>Registre y verifique el resultado</strong></h3><p class="ova-escena__texto">Registre el resultado y verifique que la mejora no degradó otra carga, porque casi todas las optimizaciones trasladan el costo a algún lugar.</p></div>
+        </div>
+      </div>
+
+      <p data-reveal>Medir con método exige además saber <strong>qué observar en cada componente</strong>. Dos marcos complementarios resultan suficientes y se aplican sin herramientas costosas.</p>
+
+      <!-- Tarjetas con icono - centrado (catálogo): «Tarjeta N» no se muestra. Iconos de las Notas del Word (servidor,
+           engranaje). EDITORIAL · el icono mdi concreto. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Qué observar en cada componente</h3>
+      <div class="ova-tarjetas ova-tarjetas--centradas" data-reveal>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__avatar"><iconify-icon icon="mdi:server-outline"></iconify-icon></div>
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Recursos</strong></h4>
+            <p>Para los recursos ―procesador, memoria, disco, red, conexiones― conviene registrar tres señales: la utilización, es decir, qué proporción del tiempo el recurso está ocupado; la saturación, que es el trabajo en espera que no cabe en el recurso; y los errores.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <div class="ova-tarjeta__avatar"><iconify-icon icon="mdi:cog-outline"></iconify-icon></div>
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Servicios</strong></h4>
+            <p>Para los servicios ―una consulta, un proceso de flujo, una interfaz― conviene registrar otras tres: el ritmo de peticiones, la proporción de errores y la distribución de la latencia en percentiles.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>La combinación permite responder la pregunta que realmente importa durante un incidente: si el servicio está lento, ¿qué recurso está saturado y desde cuándo? Sin esos registros, el diagnóstico se reduce a reiniciar componentes hasta que el síntoma desaparezca, lo que no constituye una explicación y garantiza la reaparición del problema.</p>
+      <p data-reveal>Un elemento más completa el método y conviene introducirlo porque cambia la conversación con el negocio: la distinción entre el objetivo declarado y el <strong>margen de incumplimiento admitido</strong>. Si la organización se compromete a que el percentil 95 de la consulta de estado de pedido permanezca por debajo de 400 ms durante el 99 % del tiempo en el mes, entonces dispone de un margen equivalente al 1 % del mes para incumplir sin que ello constituya una falla del compromiso.</p>
+      <p data-reveal>Ese margen es un recurso administrable: puede gastarse en un despliegue riesgoso, en una migración o en una campaña, y cuando se agota, la decisión razonable es congelar los cambios y dedicar el esfuerzo a estabilizar. Formular el compromiso de esta manera evita las dos patologías opuestas más frecuentes: exigir perfección, que paraliza la evolución del sistema, y no exigir nada, que deja la calidad a merced de la urgencia.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 7 con Nota y Fuente -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 7</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Síntomas de rendimiento, causa probable y primera acción</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Síntoma observado</strong></th><th><strong>Causa probable</strong></th><th><strong>Primera acción para evaluar</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>La latencia se dispara a partir de cierto nivel de tráfico y se normaliza al bajar.</td><td>Saturación de un recurso con formación de colas, habitualmente conexiones o entrada y salida.</td><td>Medir utilización por recurso; limitar la concurrencia con un agrupador de conexiones antes de ampliar la máquina.</td></tr>
+            <tr><td>Las consultas analíticas degradan la operación transaccional.</td><td>Ambas cargas compiten por la misma memoria caché y los mismos recursos del motor.</td><td>Derivar la carga analítica a una réplica de lectura con desfase declarado y aceptado.</td></tr>
+            <tr><td>El costo de consulta en la nube crece sin que crezca el volumen.</td><td>Archivos pequeños, ausencia de poda de particiones o lectura de columnas innecesarias.</td><td>Compactar archivos, verificar la poda en el plan y proyectar solo las columnas requeridas.</td></tr>
+            <tr><td>Un proceso de flujo acumula retraso creciente durante el pico.</td><td>Paralelismo insuficiente o reparto desigual entre particiones del tópico.</td><td>Revisar la clave del evento y el número de particiones antes de aumentar recursos del consumidor.</td></tr>
+            <tr><td>Una consulta distribuida tarda lo que tarda el nodo más lento.</td><td>Desbalance de datos entre fragmentos, con un nodo caliente.</td><td>Medir la distribución real de la clave y evaluar el aislamiento del valor dominante.</td></tr>
+            <tr><td>El proceso nocturno excede su ventana tras agregar índices o estructuras.</td><td>Mantenimiento adicional de estructuras en cada operación de escritura.</td><td>Medir el costo por estructura y evaluar su eliminación o su reconstrucción posterior a la carga.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> La tabla reúne hipótesis de diagnóstico. Ninguna causa ni intervención queda confirmada solo por el síntoma: contraste recursos, planes y carga y vuelva a medir después del cambio.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de Kleppmann (2017) y Reis y Housley (2022).</p>
+      </figure>
+
+      <p data-reveal>La siguiente representación sintetiza la secuencia completa de decisión de escalabilidad que recorre esta unidad, de modo que pueda consultarla como guía mientras diagnostica un sistema propio.</p>
+
+      <!-- Ruta en zigzag - numerada (catálogo), como en el tema 1: «Paso N» no se muestra; el número lo pone el componente.
+           Después del sexto paso el Word trae «Regla de decisión» (renglón propio en negrilla, con su párrafo) y una
+           «Nota.»: no son pasos, van debajo de la ruta (ver los comentarios de cada una). -->
+      <h4 class="ova-rotulo dpa-rotulo--normal" data-reveal>Escalera de decisiones de escalabilidad y su regla de avance</h4>
+      <ol class="ova-ruta ova-ruta--texto" data-reveal>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">1</span>
+          <div class="ova-ruta__texto"><h4><strong>Medir y definir objetivos</strong></h4><p>SLO en percentiles, carga representativa y línea base documentada.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">2</span>
+          <div class="ova-ruta__texto"><h4><strong>Optimizar consultas y modelo</strong></h4><p>Planes de ejecución, modelo de datos y formato de archivo.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">3</span>
+          <div class="ova-ruta__texto"><h4><strong>Evaluar índices y particionamiento</strong></h4><p>Claves de partición, poda de particiones y compactación.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">4</span>
+          <div class="ova-ruta__texto"><h4><strong>Separar lecturas y evaluar caché</strong></h4><p>Réplicas de lectura, desfase tolerado y caché con expiración.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">5</span>
+          <div class="ova-ruta__texto"><h4><strong>Ajustar recursos verticalmente</strong></h4><p>Memoria y E/S, concurrencia y costo por consulta.</p></div>
+        </li>
+        <li class="ova-ruta__paso">
+          <span class="ova-ruta__num" aria-hidden="true">6</span>
+          <div class="ova-ruta__texto"><h4><strong>Evaluar distribución de datos (<em>sharding</em>)</strong></h4><p>Clave de distribución, consultas entre nodos, rebalanceo y operación.</p></div>
+        </li>
+      </ol>
+
+      <!-- DISEÑO: «Regla de decisión»: negrilla en renglón propio, sin rótulo de componente: subtítulo con viñeta y
+           texto, fuera de la ruta (C3 por analogía, C15; de corrido, a confirmar). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Regla de decisión</h3>
+      <p data-reveal>Seleccione y combine las intervenciones según el cuello de botella medido, los objetivos de servicio y las restricciones del sistema. Compare costos, beneficios, garantías y evidencia antes de implementar cada cambio. La distribución de datos es una alternativa cuando las demás medidas no satisfacen los requisitos o cuando la arquitectura justifica esa decisión.</p>
+      <!-- «Nota.» de la ruta: etiqueta en negrilla dentro del párrafo (C4). -->
+      <p data-reveal><strong>Nota.</strong> La ruta presenta alternativas de intervención para diagnosticar y mejorar la escalabilidad de un sistema de datos; no representa una secuencia obligatoria. La selección y combinación de medidas dependen del cuello de botella identificado, los resultados de las pruebas, los objetivos de servicio y los costos operativos. Cada intervención debe justificarse con evidencia y evaluarse después de su implementación. La distribución de datos (<em>sharding</em>) puede ser pertinente en determinados escenarios, pero introduce complejidad adicional y no constituye necesariamente el último paso de una progresión universal.</p>
+
+      <p data-reveal>Conviene detenerse en el peldaño que más se omite: la <strong>optimización del costo</strong>, que en arquitecturas de nube es indistinguible de la optimización del rendimiento. Cuando el cómputo se factura por consulta o por segundo, una consulta que lee diez veces más datos de los necesarios cuesta diez veces más, todos los días. Las cuatro palancas habituales son leer menos columnas, leer menos particiones, leer archivos de mayor tamaño y evitar recomputar lo que ya se calculó mediante materialización de los resultados más consultados. En el caso de Kantu, el aumento del costo en la nube se explica casi con certeza por las tres primeras, y ninguna requiere cambiar de plataforma.</p>
+
+      <!-- Aviso sin rótulo en el Word: subtítulo con viñeta nivel 2 y texto corrido (C3). En los temas 1 y 2 «Error
+           frecuente» trae rótulo y va en recuadro; aquí no lo trae. -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Error frecuente</h3>
+      <p data-reveal>El error más extendido en esta materia es <strong>declarar una mejora sin línea base</strong>. Ocurre porque la presión por mostrar resultados lleva a medir después del cambio y comparar contra la percepción previa. La consecuencia es que mejoras aparentes provienen de un día de menor tráfico, de una caché caliente o de un proceso pesado que no se ejecutó esa noche, y el equipo pierde credibilidad cuando el problema reaparece. Se detecta preguntando por el valor previo de la métrica y la ventana en que se midió: si no existe, no hay mejora demostrada. Se previene registrando la línea base con percentiles antes de tocar nada, y midiendo después en la misma franja horaria, con la misma carga y con el mismo método.</p>
+
+      <p data-reveal>Existe además un patrón de razonamiento que conviene reconocer porque parece riguroso y no lo es. Obsérvelo en la siguiente situación.</p>
+
+      <!-- Bloque destacado - fondo claro (catálogo) · «Contraejemplo». El Word no trae Nota de icono: uno decorativo
+           (EDITORIAL · de corrido, a confirmar). Dentro, solo el párrafo etiquetado (C2); «La revisión posterior
+           mostró…», que cierra el caso, queda fuera como texto corrido (de corrido, a confirmar: la alternativa es
+           meter los dos). -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:not-equal-variant"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Contraejemplo</strong></h4>
+            <p>Una empresa de distribución mayorista enfrentaba un tablero de ventas que tardaba 40 segundos en cargar. El equipo midió, identificó que la consulta recorría toda la historia y decidió migrar a una plataforma analítica gestionada, con un proyecto de tres meses. La migración se ejecutó y el tablero pasó a cargar en 6 segundos, con lo que el proyecto se declaró exitoso. Seis meses después el tablero volvió a tardar 28 segundos y la factura mensual se había duplicado.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>La revisión posterior mostró que la consulta seguía recorriendo toda la historia: el tablero había mejorado porque la nueva plataforma aplicaba más cómputo al mismo trabajo innecesario, y ese trabajo crecía con los datos. Un filtro por periodo y una tabla particionada por mes habrían entregado el mismo resultado en dos días. Contraste esta situación con el caso de las historias clínicas presentado en el tema anterior: allí cada peldaño exigió una medición que demostrara el agotamiento del anterior; aquí se midió el síntoma, no la causa, y se compró capacidad para no corregir el diseño. Medir no equivale a diagnosticar.</p>
+
+      <p data-reveal>La lección que conviene extraer de ese contraste no es que las plataformas gestionadas sean inadecuadas ―con frecuencia son la opción correcta― sino que una migración nunca corrige un diseño deficiente: lo traslada. Y como el trabajo innecesario crece con el volumen de datos, el alivio inicial se consume en pocos meses. De ahí que la forma de comunicar los resultados importe tanto como la intervención técnica misma.</p>
+
+      <!-- Aviso sin rótulo en el Word: subtítulo con viñeta nivel 2 y texto corrido (C3). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Para tener en cuenta</h3>
+      <p data-reveal>Cuando reporte resultados a un comité, presente siempre cuatro elementos juntos: la métrica con su percentil, la ventana y las condiciones de medición, el valor anterior y el posterior, y el efecto sobre las demás cargas. Agregue el costo cuando la plataforma facture por uso. Un informe que solo contenga el valor posterior no permite decidir, y un informe que solo contenga promedios inducirá a decisiones equivocadas. Esta disciplina, que parece burocrática, es la que convierte la optimización en conocimiento reutilizable por el equipo y no en una sucesión de intervenciones cuya razón nadie recuerda.</p>
+
+      <p data-reveal>Queda una práctica que distingue a los equipos maduros y que conviene incorporar desde ahora: <strong>ensayar el fallo antes de sufrirlo</strong>.</p>
+
+      <!-- Pestañas - línea (catálogo), como en el tema 2: «Pestaña N» no se muestra. Sin «Vincular imagen» en ninguna
+           pestaña: la pieza pone un icono al lado del texto. Llamado: «Instrucción:» del Word. EDITORIAL · los iconos,
+           decorativos (de corrido, a confirmar). -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Ensayar el fallo antes de sufrirlo</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><strong>Prueba de resistencia</strong></button>
+          <button class="ova-tabs__btn"><strong>Prueba de pico</strong></button>
+          <button class="ova-tabs__btn"><strong>Detención del nodo principal</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><div class="ova-tabs__media">
+            <div><p>Una prueba de resistencia sostenida durante varias horas revela fugas de memoria y crecimiento de estructuras que una prueba de diez minutos no muestra.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:timer-sand"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>Una prueba de pico que reproduzca el inicio de una campaña revela si el sistema degrada de forma ordenada o colapsa.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:chart-bell-curve"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>Un ejercicio controlado de detención del nodo principal, ejecutado en horario planificado y en un entorno equivalente, revela si el procedimiento de conmutación funciona y cuánto tarda realmente.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:server-off"></iconify-icon></div>
+          </div></div>
+        </div>
+      </div>
+
+      <p data-reveal>Ninguna de estas tres pruebas requiere herramientas costosas; requieren decisión de la dirección para reservar una ventana y aceptar que algo puede fallar durante el ensayo, que es precisamente su propósito.</p>
+
+      <!-- Aviso sin rótulo en el Word: subtítulo con viñeta nivel 2 y texto corrido (C3). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Criterio de aceptación</h3>
+      <p data-reveal>Una evaluación de rendimiento se considera aceptable cuando:</p>
+
+      <!-- Lista numerada básica (catálogo): la numeración es la automática del Word (1–6). -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Existe un objetivo declarado por operación, expresado en percentiles y con su ventana de medición.</li>
+        <li>La línea base se midió sobre la carga real y sobre datos de volumen representativo, y está documentada.</li>
+        <li>La prueba de carga reproduce la mezcla y la proporción de operaciones reales, incluido el escenario de pico.</li>
+        <li>Se identificó el recurso saturado con evidencia y no por descarte.</li>
+        <li>Cada cambio se midió de forma aislada y se verificó su efecto sobre las demás cargas, incluido el proceso de escritura.</li>
+        <li>El resultado se registró con métrica, ventana, valor anterior, valor posterior y costo asociado, de modo que otra persona pueda reproducir la verificación.</li>
+      </ol>
+
+      <p data-reveal>Antes de cerrar, contraste lo aprendido con una situación nueva cuyas restricciones difieren de las del caso trabajado.</p>
+
+      <!-- Bloque destacado - fondo claro (catálogo) · «Póngase a prueba». Icono de la Nota del Word (destornillador).
+           EDITORIAL · el icono mdi concreto. Dentro, el párrafo etiquetado, que termina en «Determine y justifique:», y
+           la «Lista numerada básica» (catálogo; numeración automática del Word, 1–5) que lo completa, como en
+           dpa-u01-mep. «Redacte su respuesta…» queda fuera, como texto corrido (C2). De corrido, a confirmar. -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:screwdriver"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Póngase a prueba</strong></h4>
+            <p>Una empresa agroexportadora de Ica opera 14 plantas de empaque y una flota refrigerada hacia el puerto del Callao. Su plataforma registra 6 millones de lecturas de sensores diarias, controles de calidad por lote y trazabilidad por <em>pallet</em> exigida por sus clientes internacionales, que pueden solicitar el historial completo de temperatura de un contenedor hasta dos años después del embarque. Durante la campaña de uva, de noviembre a febrero, el volumen se multiplica por seis y las consultas de trazabilidad aumentan. Determine y justifique:</p>
+            <ol class="ova-numerada ova-numerada--basica">
+              <li>Qué arquitectura analítica propondría y con qué modo de procesamiento para cada conjunto de datos.</li>
+              <li>La clave de partición de la tabla de lecturas de sensores, con el tamaño estimado por partición.</li>
+              <li>La estrategia de replicación y los objetivos de tiempo y de pérdida que propondría a la dirección.</li>
+              <li>Qué mediría para aceptar el sistema antes de la campaña.</li>
+              <li>Qué peldaño de la escalera de escalabilidad considera que esta organización no debería subir todavía, y por qué.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Redacte su respuesta como un informe de una página y compárela después con los criterios de aceptación de los tres temas.</p>
+
+      <p data-reveal>Observe cómo cambia la respuesta cuando cambia una restricción. Si el cliente internacional exigiera consultar la trazabilidad en segundos y no en minutos, la tabla de lecturas necesitaría un camino de acceso adicional por <em>pallet</em> además de la partición temporal. Si la conectividad de las plantas fuera intermitente, el procesamiento continuo dejaría de ser viable y la ingesta debería tolerar reenvíos con idempotencia. Y si la normativa del cliente obligara a conservar siete años en lugar de dos, la política de retención y el costo de almacenamiento por clase de datos pasarían a dominar el diseño.</p>
+
+      <!-- Bloque destacado - simple (catálogo) · «Idea clave». Sin icono. -->
+      <div class="ova-destacado ova-destacado--sin-icono" data-reveal>
+        <div>
+          <h4 class="ova-destacado__titulo"><strong>Idea clave</strong></h4>
+          <p>Reconocer qué restricción hace cambiar la decisión ―y declararlo― es la competencia que esta unidad busca formar.</p>
+        </div>
+      </div>
+
+      <p data-reveal>Con este tema cierra la unidad 2. Usted cuenta ahora con criterios para elegir una arquitectura analítica, decidir entre procesamiento por lotes y por flujo, particionar y distribuir con evidencia, replicar según objetivos de continuidad declarados y demostrar el rendimiento con mediciones reproducibles. La unidad 3 aplicará sobre estas arquitecturas distribuidas las exigencias de calidad, metadatos, linaje, seguridad, privacidad y cumplimiento normativo, incluida la Ley N.º 29733 y su Reglamento vigente: allí comprobará que las decisiones de distribución y replicación que acaba de tomar condicionan directamente qué controles de gobierno resultan posibles.</p>
+      <!-- Etiqueta en negrilla dentro del párrafo (C4). -->
+      <p data-reveal><strong>En consecuencia, el resultado de la unidad 2 no es únicamente una arquitectura más rápida o escalable:</strong> es una arquitectura cuya distribución, replicación y operación dejan condiciones explícitas para el gobierno posterior. La unidad 3 utilizará esas condiciones como insumo para definir calidad, metadatos, linaje, seguridad, privacidad y cumplimiento.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 8, solo con Fuente (el Word no trae Nota) -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 8</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Articulación de la unidad 2 con las unidades del curso</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Unidad anterior</strong></th><th><strong>Decisión que se recibe</strong></th><th><strong>Transformación en la unidad actual</strong></th><th><strong>Evidencia que debe quedar</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Unidad 1</td><td>Modelo de persistencia y requisitos de carga, consistencia, disponibilidad y trazabilidad.</td><td>Evaluar el comportamiento a escala; elegir la arquitectura analítica, la partición, la distribución y la replicación que respondan a los requisitos del sistema.</td><td>Línea base, métricas, planes de ejecución, criterios de aceptación y registro de decisiones.</td></tr>
+            <tr><td>Unidad 2</td><td>Modelo de persistencia, arquitectura escalada y optimizada, y copias y flujos identificados.</td><td>Definir los requisitos para el gobierno de datos: calidad, metadatos, linaje, seguridad, privacidad y cumplimiento; establecer controles y responsabilidades sobre los datos, las copias y los flujos.</td><td>Diagnóstico de gobierno de datos, catálogo de controles y responsables, requisitos de calidad y metadatos, linaje identificado y protocolo de verificación de seguridad, privacidad y cumplimiento.</td></tr>
+            <tr><td>Unidad 3</td><td>Arquitectura, copias, flujos y restricciones definidos en la unidad 2.</td><td>Implementar y verificar el gobierno de datos mediante controles de calidad, gestión de metadatos y linaje, seguridad, privacidad y cumplimiento.</td><td>Controles implementados, responsables asignados, evidencias de calidad y linaje, registros de auditoría y resultados de verificación de seguridad, privacidad y cumplimiento.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia.</p>
+      </figure>
+
+      <p data-reveal>Compruebe lo aprendido en este tema con la siguiente actividad.</p>
+
+      <!-- Ordenar (catálogo). Llamado: «Instrucción:» del Word. El «N.» de cada elemento no se muestra: es su lugar en el
+           Word (data-ova-order) y el número lo pone la pieza; los elementos van mezclados. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Pasos para evaluar el rendimiento</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Ordene los elementos y después seleccione «Verificar orden».</p>
+      <ul class="ova-orden" data-reveal>
+        <li class="ova-orden__item" data-ova-order="4"><span class="ova-orden__num">1</span> Identifique el recurso saturado.</li>
+        <li class="ova-orden__item" data-ova-order="1"><span class="ova-orden__num">2</span> Establezca la línea base.</li>
+        <li class="ova-orden__item" data-ova-order="6"><span class="ova-orden__num">3</span> Vuelva a medir.</li>
+        <li class="ova-orden__item" data-ova-order="3"><span class="ova-orden__num">4</span> Ejecute una prueba de carga creciente.</li>
+        <li class="ova-orden__item" data-ova-order="7"><span class="ova-orden__num">5</span> Registre el resultado y verifique que la mejora no degradó otra carga.</li>
+        <li class="ova-orden__item" data-ova-order="2"><span class="ova-orden__num">6</span> Construya un perfil de prueba.</li>
+        <li class="ova-orden__item" data-ova-order="5"><span class="ova-orden__num">7</span> Formule una hipótesis y aplique un cambio.</li>
+      </ul>
+      <button class="ova-btn ova-btn--primary" data-ova-orden-check data-reveal><iconify-icon icon="mdi:check-bold"></iconify-icon> Verificar orden</button>
+
+<!-- ova:extras -->
+<style>
+  /* Estilo propio de esta pantalla (andina/dpa-u02-adr · tema3). No toca el motor ni la piel. Mismas reglas que tema1 y
+     tema2. Nota y Fuente de las tablas sin cursiva (pedido del cliente, 2026-11-23; el Word no las trae en cursiva)
+     hasta KIT-022 #9. */
+  .ova-apa-tabla__nota, .ova-apa-tabla__fuente { font-style: normal; }
+  /* Rótulo de pieza a peso normal: en el Word el valor de «Título:» / «Tema:» no va en negrilla (C20). */
+  .ova-rotulo.dpa-rotulo--normal { font-weight: 400; }
+  /* PARCHE · «Bloque destacado - simple» en celular (C18): la regla general de celular de .ova-destacado devuelve la
+     columna del icono, que aquí no existe. Se quita cuando se corrija motor/catalogo/catalogo.css. */
+  @media (max-width: 720px) { .ova-destacado--sin-icono { grid-template-columns: minmax(0, 1fr); } }
+  /* «Tres anomalías…» (C16): las fotos del diseñador son verticales (4:5) y la pieza las recorta a 16:10. Centrada,
+     05_img pierde la mano que sostiene la hoja y el celular: se baja el encuadre al 85 % (mano, hoja y celular
+     completos; revisión del diagramador, antes 70 %). 06_img y 07_img quedan centradas (el celular con el cupón y la
+     mano sobre la pantalla caen en la franja del centro). De corrido, a confirmar. */
+  .ova-tarjetas--foto > .ova-tarjeta:nth-child(1) > img { object-position: 50% 85%; }
+  /* DISEÑO: el rótulo del listado de pasos con tarjetas, a 28 px de su pieza, como rótulo → tarjetas y como el stepper
+     de tema2; el catálogo lo deja a 12 (revisión del diagramador). De corrido, a confirmar. */
+  .ova-screen .ova-rotulo + .ova-escenas { margin-top: 28px; }
+  /* «Póngase a prueba»: la lista numerada va dentro del recuadro, a 12 px del párrafo que completa (como dpa-u01-mep). */
+  .ova-destacado p + .ova-numerada { margin-top: 12px; }
+</style>

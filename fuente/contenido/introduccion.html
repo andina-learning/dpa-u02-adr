@@ -1,0 +1,57 @@
+      <header class="ova-screen__head" data-reveal>
+        <!-- Eyebrow: el número de la unidad. Título: el encabezado literal del DI, «Introducción»,
+             sin título editorial (decisión del 2026-10-10, la de Scala; INSTITUCION §2). Sin lead: el
+             Word no distingue el primer párrafo (como gov-u01-irp, gov-u03-aca y pae-u03-maa; de corrido,
+             a confirmar). -->
+        <div class="ova-screen__eyebrow">Unidad 2</div>
+        <h1 class="ova-screen__title">Introducción</h1>
+      </header>
+
+      <!-- Cinco párrafos literales del DI, sin negrilla en el Word; cursivas: «lakehouse» y «sharding».
+           Los tres que empiezan «En el primer / segundo / tercer tema…» van como párrafos corridos y no
+           como «Lista numerada de la introducción» (de corrido, a confirmar): son bloques de 113 a 150
+           palabras y la pieza pondría numerales que el Word no trae. -->
+      <p data-reveal>La idea central de esta unidad es que la escalabilidad se diagnostica antes de comprarse. Cada peldaño de la escalera —corregir la consulta y el modelo, indexar y particionar, replicar lecturas, escalar verticalmente, distribuir entre nodos— resuelve un problema distinto, cuesta más que el anterior y solo se justifica cuando una medición demuestra que el peldaño previo quedó agotado. Saltar directamente al último es la decisión más cara y la más difícil de revertir.</p>
+
+      <!-- ERRORES-ORIGEN F2 (no bloquea): la introducción está escrita como cierre («Retenga que su
+           adopción…»). Va literal. -->
+      <p data-reveal>En el primer tema recorre las arquitecturas analíticas. El almacén de datos impone el esquema en la escritura y entrega consultas rápidas y gobernadas a costa de rigidez; el lago acepta cualquier formato y difiere el esquema a la lectura, con el riesgo de convertirse en un depósito sin trazabilidad. El <em>lakehouse</em> no es un tercer producto, sino una arquitectura que agrega una capa de metadatos transaccionales sobre almacenamiento abierto: de ahí provienen las instantáneas, la evolución de esquema, las transacciones y el viaje en el tiempo. Retenga que su adopción se decide por criterios —duplicación entre lago y almacén, necesidad de actualizar y borrar filas, dependencia de un único proveedor, madurez del equipo— y no por moda. Sobre el procesamiento, la regla práctica es que la latencia se paga: el flujo continuo tiene sentido cuando una decisión del negocio se degrada en minutos, y el lote sigue siendo la opción correcta para la mayoría de los tableros.</p>
+      <p data-reveal>En el segundo tema se trabaja la distribución de los datos. El particionado divide una tabla dentro de un mismo motor y su beneficio depende por completo de que la clave coincida con el predicado más frecuente: si no hay poda de particiones, solo agregó complejidad. El <em>sharding</em> distribuye entre nodos y cambia la naturaleza del sistema: aparecen consultas entre nodos, transacciones distribuidas, claves globales, rebalanceo y una operación considerablemente más cara. Por eso conviene tratar el <em>sharding</em> como una estrategia de mayor complejidad y costo operativo, que se justifica cuando las alternativas de menor costo ya fueron evaluadas con evidencia; además, una clave de distribución mal elegida puede producir nodos calientes y anular el beneficio.</p>
+      <p data-reveal>En el tercer tema aborda la replicación y la evaluación del rendimiento. Las tres topologías —un líder, varios líderes y sin líder— responden a problemas distintos y cada una impone sus anomalías de lectura, que deben resolverse en el diseño y no sorprender en producción. La disponibilidad se expresa en objetivos de tiempo y de pérdida admisible, y la replicación asíncrona implica una pérdida acotada que alguien debe aceptar por escrito. Sobre el rendimiento, la lección operativa es que un sistema no se degrada de manera lineal: cerca de la saturación, un pequeño aumento de carga multiplica la latencia, de modo que el objetivo de utilización importa tanto como el objetivo de tiempo de respuesta.</p>
+
+      <!-- ERRORES-ORIGEN F2 (no bloquea): «Si algo le resultó difícil, probablemente fue…» le habla al
+           estudiante como si ya hubiera estudiado la unidad. Va literal. -->
+      <p data-reveal>Dos errores conviene evitar de manera explícita: informar promedios en lugar de percentiles, que oculta precisamente a los usuarios afectados, y aceptar una optimización sin línea base previa, lo que impide distinguir una mejora real del efecto del calentamiento de la caché o de un día de menor tráfico. Si algo le resultó difícil, probablemente fue elegir claves de partición y de distribución con criterio, o interpretar el comportamiento no lineal de la latencia bajo carga; ambos se dominan practicando sobre datos propios con pruebas repetibles.</p>
+
+      <section class="ua-seccion" id="que-va-a-lograr" data-reveal>
+        <h2 class="ua-seccion__titulo">¿Qué va a lograr <span class="ua-suave">en esta</span> <span class="ua-remate">unidad</span>?</h2>
+        <!-- DISEÑO: Bloque destacado - sin fondo (catálogo): los cuatro campos del DI, rótulo y párrafo
+             literales, misma pieza para todos; como gov-u01-irp, gov-u03-aca y pae-u03-maa. Iconos
+             decorativos. En el Word los cuatro rótulos van sin negrilla: son el título de la pieza.
+             Cursivas: las del Word («software» en «¿Qué va a aprender?» y «trade-offs»); «Software» de
+             «Público objetivo» viene sin cursiva y va así (de corrido, a confirmar). -->
+        <div class="ova-campos">
+          <div class="ova-campo">
+            <iconify-icon class="ova-campo__icono" icon="mdi:target" aria-hidden="true"></iconify-icon>
+            <h4 class="ova-campo__titulo">Resultado de aprendizaje</h4>
+            <p>Evalúa y optimiza una arquitectura de datos mediante estrategias de particionado, distribución, replicación y gestión de cargas de trabajo, justificando decisiones de rendimiento y escalabilidad de acuerdo con los requisitos del sistema y las características de los datos.</p>
+          </div>
+          <div class="ova-campo">
+            <iconify-icon class="ova-campo__icono" icon="mdi:account-group-outline" aria-hidden="true"></iconify-icon>
+            <h4 class="ova-campo__titulo">Público objetivo</h4>
+            <p>Profesionales participantes de la Maestría en Ingeniería de Sistemas con mención en Ingeniería de Software de la Escuela de Posgrado, en el contexto peruano.</p>
+          </div>
+          <div class="ova-campo">
+            <iconify-icon class="ova-campo__icono" icon="mdi:school-outline" aria-hidden="true"></iconify-icon>
+            <h4 class="ova-campo__titulo">¿Qué va a aprender?</h4>
+            <p>Diseñar soluciones de <em>software</em> complejas, escalables y seguras aplicando patrones de arquitectura, ingeniería de requisitos y principios de calidad, para desarrollar sistemas que respondan a las necesidades del ecosistema tecnológico regional e industrial.</p>
+          </div>
+          <div class="ova-campo">
+            <iconify-icon class="ova-campo__icono" icon="mdi:file-check-outline" aria-hidden="true"></iconify-icon>
+            <h4 class="ova-campo__titulo">Evidencia de la unidad</h4>
+            <p>Diagnóstico y optimización argumentada de una arquitectura de datos, con identificación de cuellos de botella, estrategia de particionado, distribución y replicación, justificación técnica, análisis de <em>trade-offs</em> y comparación del antes y el después mediante métricas pertinentes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- «Desarrollo de contenidos»: separador estructural del Word antes de los temas; no se maqueta. -->

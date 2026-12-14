@@ -1,0 +1,400 @@
+      <!-- Cabecera sin lead: el propósito del tema va como párrafo (C1). «sharding» en cursiva, como en el Word y en el menú. -->
+      <header class="ova-screen__head" data-reveal>
+        <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
+        <h1 class="ova-screen__title">Particionado y <em>sharding</em></h1>
+      </header>
+
+      <p data-reveal>El propósito de este segundo tema es que usted pueda <strong>elegir con evidencia cómo se dividen y se distribuyen los datos</strong>, y reconocer la diferencia ―que no es de grado sino de naturaleza― entre partir una tabla dentro de un motor y repartirla entre varios nodos. Es la parte más técnica de la unidad y también donde se concentran las decisiones más difíciles de revertir: un índice equivocado se elimina en segundos, pero una clave de distribución equivocada obliga a mover terabytes y a reescribir consultas.</p>
+
+      <!-- ERRORES-ORIGEN F3 (no bloquea): «Retome el caso» de Kantu, que el Word nunca presenta. Va literal. -->
+      <p data-reveal>Retome el caso. La tabla de ventas de Kantu acumula 1 400 millones de líneas y crece 40 millones al mes; la de telemetría supera los 9 000 millones de lecturas. Las consultas analíticas más frecuentes filtran por rango de fechas y por tienda; el equipo de finanzas consulta cierres mensuales completos; y el área de logística necesita el recorrido de un vehículo en un día concreto. Antes de leer, decida: ¿por qué columna particionaría cada tabla, y por qué? Conserve su respuesta; al final del tema podrá contrastarla con los criterios que construiremos.</p>
+
+      <!-- 2.1 · el numeral va escrito en el título de la sección y en el menú (C6). -->
+      <section class="ua-seccion" id="tema2-1" data-reveal>
+        <h2 class="ua-seccion__titulo">2.1 Estrategias de particionado y distribución de datos</h2>
+      </section>
+
+      <p data-reveal>Elegir una clave de partición exige analizar cardinalidad, distribución, frecuencia de consulta, tamaño esperado de cada partición y riesgo de concentración de carga. Una buena clave favorece la localización de los datos que una consulta necesita y permite que el motor descarte particiones irrelevantes mediante poda; una mala clave puede producir particiones desiguales, escaneos amplios o puntos calientes.</p>
+
+      <!-- Bloque destacado - simple (catálogo) · «Idea clave». Sin icono. Solo el párrafo etiquetado (C2). -->
+      <div class="ova-destacado ova-destacado--sin-icono" data-reveal>
+        <div>
+          <h4 class="ova-destacado__titulo"><strong>Idea clave</strong></h4>
+          <p>Por ello, la clave debe evaluarse con datos representativos y con el plan de ejecución, no solo por intuición (Kleppmann, 2017; PostgreSQL Global Development Group, 2026a).</p>
+        </div>
+      </div>
+
+      <p data-reveal><strong>Particionar</strong> es dividir una tabla lógica en fragmentos físicos más pequeños que el motor administra por separado, conservando la apariencia de una sola tabla para quien consulta. La división puede ser <strong>vertical</strong>, separando columnas en tablas distintas ―útil cuando un grupo de columnas es muy grande y poco consultado, como un documento adjunto o una traza completa―, u <strong>horizontal</strong>, separando filas según el valor de una o más columnas. El particionado horizontal es el que interesa aquí, porque es el que permite que una consulta lea una fracción del volumen total.</p>
+      <p data-reveal>Conviene precisar el caso del particionado vertical, que se menciona poco y resuelve un problema concreto. En la tabla de ventas de Kantu existe una columna que almacena la representación completa del comprobante electrónico en formato estructurado: ocupa varios kilobytes por fila, se conserva por obligación tributaria y se consulta en menos del uno por ciento de las operaciones. Mantenerla junto a las columnas numéricas obliga al motor a leer páginas mucho más grandes en cada consulta analítica, aunque nunca proyecte esa columna. Separarla en una tabla propia, vinculada por la clave del comprobante, reduce de manera sustancial el volumen que recorren las consultas frecuentes sin perder la información. Los motores relacionales aplican de manera automática una versión de esta idea para valores muy grandes, desplazándolos a un almacenamiento secundario, pero conviene decidirlo de forma explícita cuando el patrón de acceso es tan desigual como en este ejemplo.</p>
+      <p data-reveal>El beneficio depende por completo de un mecanismo llamado <strong>poda de particiones</strong>: el motor examina el predicado de la consulta y descarta de antemano las particiones que no pueden contener filas que lo satisfagan. Si la consulta filtra por un rango de fechas y la tabla está particionada por fecha, el motor leerá solo las particiones del rango. Si la consulta filtra por producto y la tabla está particionada por fecha, el motor leerá todas las particiones y habrá pagado la complejidad del particionado sin obtener ninguna reducción de trabajo. De ahí se desprende la regla central del subtema, que conviene memorizar:</p>
+      <!-- Regla central del subtema: párrafo propio en el Word, sin rótulo ni negrilla. Va como párrafo (C15: sin piezas propias). -->
+      <p data-reveal>La clave de partición debe coincidir con el predicado más frecuente y selectivo de las consultas, no con la columna que parece más natural del dominio.</p>
+      <p data-reveal>Las estrategias disponibles responden a formas distintas de agrupar.</p>
+
+      <!-- Tarjetas que giran (catálogo): «Tarjeta N», «Frente:» y «Reverso:» no se muestran; el número lo pone la pieza. Sin
+           «Etiqueta:» ni «Responde a:» (el Word no los trae); frente sin negrilla, como en el Word. Llamado: «Instrucción:»
+           del Word. «Toque para girar» es fijo de la pieza. Cuatro tarjetas en 2 × 2: ova:extras, al final (de corrido, a confirmar). -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Estrategias de particionado</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada una de las tarjetas para conocer su contenido.</p>
+      <div class="ova-giros ova-giros--con-aire" data-reveal>
+        <button type="button" class="ova-giro" aria-pressed="false">
+          <span class="ova-giro__cara ova-giro__frente">
+            <span class="ova-giro__num">01</span>
+            <span class="ova-giro__titulo">Por rango</span>
+            <span class="ova-giro__pista"><iconify-icon icon="mdi:rotate-3d-variant"></iconify-icon> Toque para girar</span>
+          </span>
+          <span class="ova-giro__cara ova-giro__dorso">
+            <span class="ova-giro__texto">Agrupa valores contiguos y es la elección natural para el tiempo: cada partición contiene un día, una semana o un mes.</span>
+          </span>
+        </button>
+        <button type="button" class="ova-giro" aria-pressed="false">
+          <span class="ova-giro__cara ova-giro__frente">
+            <span class="ova-giro__num">02</span>
+            <span class="ova-giro__titulo">Por lista</span>
+            <span class="ova-giro__pista"><iconify-icon icon="mdi:rotate-3d-variant"></iconify-icon> Toque para girar</span>
+          </span>
+          <span class="ova-giro__cara ova-giro__dorso">
+            <span class="ova-giro__texto">Agrupa valores discretos conocidos ―región, canal, país― y funciona bien cuando ese conjunto es estable y las consultas filtran por él.</span>
+          </span>
+        </button>
+        <button type="button" class="ova-giro" aria-pressed="false">
+          <span class="ova-giro__cara ova-giro__frente">
+            <span class="ova-giro__num">03</span>
+            <span class="ova-giro__titulo">Por hash</span>
+            <span class="ova-giro__pista"><iconify-icon icon="mdi:rotate-3d-variant"></iconify-icon> Toque para girar</span>
+          </span>
+          <span class="ova-giro__cara ova-giro__dorso">
+            <span class="ova-giro__texto">Distribuye de manera uniforme aplicando una función al valor de la clave; no permite poda por rango, pero evita la concentración cuando los valores están desbalanceados.</span>
+          </span>
+        </button>
+        <button type="button" class="ova-giro" aria-pressed="false">
+          <span class="ova-giro__cara ova-giro__frente">
+            <span class="ova-giro__num">04</span>
+            <span class="ova-giro__titulo">Compuesto</span>
+            <span class="ova-giro__pista"><iconify-icon icon="mdi:rotate-3d-variant"></iconify-icon> Toque para girar</span>
+          </span>
+          <span class="ova-giro__cara ova-giro__dorso">
+            <span class="ova-giro__texto">Combina dos niveles, típicamente rango por fecha y hash o lista dentro de cada rango, que es la forma más común en tablas analíticas grandes.</span>
+          </span>
+        </button>
+      </div>
+
+      <p data-reveal>El siguiente código aplica un particionamiento declarativo por rango temporal, con subparticionamiento por lista de tienda_id, y verifica el plan y el acceso a las particiones.</p>
+
+      <!-- Bloque de código (catálogo) · sin «Título:» en el Word: no lleva rótulo. «Lenguaje:» no se muestra como etiqueta.
+           Las líneas van tal como vienen en la celda del Word, sin sangría (C11). -->
+      <figure class="ova-codigo" data-reveal>
+        <figcaption>SQL</figcaption>
+        <pre><code>-- Particionamiento declarativo por rango temporal,
+-- con subparticionamiento por lista de tienda_id.
+CREATE TABLE linea_venta (
+comprobante_id uuid NOT NULL,
+tienda_id int NOT NULL,
+producto_id bigint NOT NULL,
+importe numeric(14,2) NOT NULL,
+ocurrido_en timestamptz NOT NULL
+) PARTITION BY RANGE (ocurrido_en);
+-- Partición mensual de septiembre de 2026,
+-- subparticionada por tienda.
+CREATE TABLE linea_venta_2026_09
+PARTITION OF linea_venta
+FOR VALUES FROM ('2026-09-01 00:00:00+00')
+TO ('2026-10-01 00:00:00+00')
+PARTITION BY LIST (tienda_id);
+-- Partición para la tienda 1.
+CREATE TABLE linea_venta_2026_09_t1
+PARTITION OF linea_venta_2026_09
+FOR VALUES IN (1);
+-- Partición para las demás tiendas del mes.
+CREATE TABLE linea_venta_2026_09_otras
+PARTITION OF linea_venta_2026_09
+DEFAULT;
+-- Inserción de prueba: tienda 1, dentro del rango temporal.
+INSERT INTO linea_venta
+(comprobante_id, tienda_id, producto_id, importe, ocurrido_en)
+VALUES
+('00000000-0000-0000-0000-000000000001',
+1, 10, 25.00, '2026-09-15 12:00:00+00');
+-- Verificar el plan y el acceso a las particiones.
+-- ANALYZE permite actualizar estadísticas para la práctica.
+ANALYZE linea_venta;
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT *
+FROM linea_venta
+WHERE ocurrido_en &gt;= TIMESTAMPTZ '2026-09-01 00:00:00+00'
+AND ocurrido_en &lt; TIMESTAMPTZ '2026-10-01 00:00:00+00'
+AND tienda_id = 1;
+-- LIMPIEZA DE LA PRÁCTICA DESECHABLE:
+-- Ejecutar solo después de revisar el resultado.
+-- No representa una política de retención de producción.
+DROP TABLE linea_venta_2026_09;</code></pre>
+      </figure>
+
+      <p data-reveal>La última parte del ejemplo ilustra un beneficio importante del particionamiento: facilitar la gestión del ciclo de vida de los datos. En la tabla linea_venta, particionada por rango temporal y subparticionada por tienda, retirar un periodo completo puede realizarse mediante operaciones sobre la partición correspondiente, en lugar de ejecutar un borrado masivo fila por fila. En la práctica, esto puede reducir el trabajo de mantenimiento y el impacto sobre el rendimiento, aunque el costo real depende de la operación, la configuración y las condiciones del sistema.</p>
+      <p data-reveal>Para el ejemplo presentado, la eliminación de la partición mensual de prueba se realiza mediante DROP TABLE linea_venta_2026_09, que también elimina sus particiones hijas. En un entorno de producción, retirar datos históricos debe responder a una política de retención definida, con criterios de conservación, auditoría y recuperación previamente verificados. Como se estudiará en la unidad 3, diseñar el particionamiento teniendo en cuenta el ciclo de vida del dato puede facilitar el cumplimiento de estas políticas y hacer más eficiente su operación.</p>
+
+      <!-- Aviso sin rótulo en el Word: subtítulo con viñeta nivel 2 y texto corrido, sin recuadro (C3). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Importante</h3>
+      <p data-reveal>Particionar <strong>no reemplaza a los índices ni los hace innecesarios</strong>. Son mecanismos complementarios que operan en niveles distintos: la partición reduce el conjunto de datos que el motor debe considerar, y el índice acelera la localización dentro de ese conjunto. Una tabla particionada por mes con consultas que filtran además por cliente sigue necesitando un índice sobre cliente en cada partición. El error opuesto también existe y es más caro: sustituir un índice por un particionado cuando el predicado frecuente no coincide con la clave de partición, con lo que se pierde el índice y no se gana la poda.</p>
+
+      <p data-reveal>Elegir la clave de partición admite un procedimiento reproducible.</p>
+
+      <!-- Listado de pasos vertical (catálogo): «Título:» y «Paso N» no se muestran; el número lo pone la pieza. Sin llamado:
+           no es interactivo. En cada paso la frase retoma el título: literal. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Procedimiento para elegir la clave de partición</h3>
+      <div class="ova-stepper ova-stepper--lista" data-reveal>
+        <div class="ova-step"><div class="ova-step__num"><span>01</span></div><div class="ova-step__card"><h3><strong>Enumere las consultas críticas</strong></h3><p>Enumere las consultas críticas, su frecuencia, selectividad y objetivo de respuesta.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>02</span></div><div class="ova-step__card"><h3><strong>Mida la distribución</strong></h3><p>Mida cardinalidad, distribución de filas y concentración de operaciones.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>03</span></div><div class="ova-step__card"><h3><strong>Estime volumen y número de particiones</strong></h3><p>Estime volumen y número de particiones para varias granularidades, considerando el motor y su costo de planificación.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>04</span></div><div class="ova-step__card"><h3><strong>Contraste las alternativas</strong></h3><p>Contraste las alternativas con retención y mantenimiento.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>05</span></div><div class="ova-step__card"><h3><strong>Compruebe poda y rendimiento</strong></h3><p>Compruebe poda y rendimiento para cada consulta representativa.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>06</span></div><div class="ova-step__card"><h3><strong>Documente la opción elegida</strong></h3><p>Documente la opción elegida, sus límites y la condición que obligaría a revisarla.</p></div></div>
+      </div>
+
+      <p data-reveal>Con esos elementos ya es posible ordenar las estrategias disponibles y reconocer, para cada una, el caso en que rinde y el límite que impone. Observe que ninguna es superior a las demás en abstracto: la elección depende por completo de cómo se consultan los datos y de cómo se distribuyen sus valores.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 4 con Nota y Fuente; Nota y Fuente sin cursiva (ova:extras, al final; C9) -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 4</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Estrategias de particionado horizontal y criterio de uso</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Estrategia</strong></th><th><strong>Cómo agrupa</strong></th><th><strong>Caso representativo en Kantu</strong></th><th><strong>Límite principal</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Por rango</td><td>Valores contiguos de una columna ordenable, habitualmente temporal.</td><td>Ventas y telemetría particionadas por día del evento.</td><td>Genera particiones calientes cuando la carga se concentra en el periodo más reciente.</td></tr>
+            <tr><td>Por lista</td><td>Conjunto discreto y conocido de valores.</td><td>Separación por canal de venta o por región de la tienda.</td><td>Requiere mantenimiento cuando aparecen valores nuevos no previstos.</td></tr>
+            <tr><td>Por hash</td><td>Distribución uniforme mediante una función aplicada a la clave.</td><td>Reparto de la tabla de clientes para evitar concentración por antigüedad.</td><td>No permite poda por rango ni consultas eficientes por intervalos.</td></tr>
+            <tr><td>Compuesta</td><td>Dos niveles, típicamente rango temporal y luego lista o hash.</td><td>Ventas por día y, dentro del día, por tienda.</td><td>Multiplica el número de particiones y exige vigilar su tamaño medio.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> En todos los casos, la verificación final es la misma: comprobar en el plan de ejecución que la consulta lee solo las particiones esperadas.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de Kleppmann (2017) y PostgreSQL Global Development Group (2026a).</p>
+      </figure>
+
+      <p data-reveal>La verificación del paso 5 merece detalle porque es donde se descubren los errores caros. Consultar el plan de ejecución de una tabla particionada debe mostrar explícitamente cuántas particiones se examinaron; si el motor informa que recorrió todas, la poda no está ocurriendo y las causas más comunes son tres: el predicado aplica una función sobre la columna de partición, con lo que el motor no puede deducir el rango; el filtro se construye con un parámetro cuyo tipo no coincide con el de la columna y fuerza una conversión; o la consulta filtra por una columna derivada ―el mes calculado en la aplicación― en lugar de por la columna particionada. Las tres se corrigen en la consulta y ninguna exige rediseñar la tabla, razón por la cual conviene agotar esta verificación antes de concluir que la clave fue mal elegida.</p>
+
+      <!-- Aviso sin rótulo en el Word: subtítulo con viñeta nivel 2 y texto corrido (C3). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Para tener en cuenta</h3>
+      <p data-reveal>Existe una diferencia relevante entre el particionado declarado en la definición de la tabla y el <strong>particionado implícito por directorios</strong> que se usaba tradicionalmente en los lagos, donde el valor de la clave se codifica en la ruta del archivo. En el segundo caso, quien consulta debe conocer y reproducir esa convención ―escribiendo, por ejemplo, un filtro sobre una columna derivada― y cualquier error en la ruta rompe la poda de forma silenciosa. Los formatos de tabla abiertos resolvieron ese problema registrando la transformación de partición en los metadatos, de modo que una consulta que filtra por la columna original aprovecha la poda sin conocer la organización física. Si su equipo aún construye rutas a mano, ese es un lugar donde la migración rinde beneficio inmediato.</p>
+
+      <p data-reveal>Otra consecuencia práctica del particionado es que los índices pasan a existir por partición. Eso tiene una ventaja operativa notable: reconstruir el índice de un mes no bloquea el resto de la tabla, y una carga masiva puede realizarse sobre una partición sin índices que se indexa al final. Tiene también una restricción que sorprende a quien llega desde tablas monolíticas: una restricción de unicidad solo puede garantizarse de forma global si la columna de partición forma parte de la clave única. Si su dominio exige unicidad sobre una columna que no participa del particionado, deberá resolverla con un mecanismo adicional, y esa es una decisión que conviene descubrir en el diseño y no al momento de la migración.</p>
+      <p data-reveal>Conviene finalmente reconocer el fenómeno de la <strong>partición caliente</strong>. Cuando la clave es temporal, la partición del periodo actual concentra la totalidad de las escrituras y la mayor parte de las lecturas, mientras las demás permanecen prácticamente inactivas. No es un defecto: refleja el comportamiento del negocio. Se vuelve un problema cuando la partición activa crece tanto que deja de caber en memoria o cuando su mantenimiento compite con la operación. Las mitigaciones habituales son reducir la amplitud del periodo ―de mes a semana, o de semana a día―, combinar el rango temporal con un segundo nivel que reparta la escritura, o separar físicamente el almacenamiento de las particiones activas del de las históricas, que pueden residir en un medio más lento y barato.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Error frecuente» (rosado). El Word no trae Nota de icono: el mismo
+           del «Error frecuente» del tema 1. EDITORIAL · el icono. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--error">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:close-circle-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Error frecuente</strong></h4>
+            <p>El error más extendido en esta materia es el <strong>sobreparticionado</strong>: elegir una granularidad demasiado fina ―por hora, o por hora y vehículo― con la idea de que más particiones equivalen a más precisión en la poda. La consecuencia es la contraria: el motor debe abrir y planificar miles de fragmentos, el tiempo de planificación crece hasta dominar el tiempo total de la consulta, los metadatos se hinchan y, en un lago, aparece el problema de los archivos pequeños. Se detecta observando que el tiempo de planificación del plan es comparable al de ejecución, o que el tamaño medio por partición es de pocos megabytes. Se previene estimando el tamaño resultante antes de decidir y eligiendo la granularidad más gruesa que aún permita la poda requerida; y se corrige consolidando particiones y ajustando la transformación de partición. En la telemetría de Kantu, la partición por día es casi siempre suficiente; la partición por hora rara vez lo es.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.2 -->
+      <section class="ua-seccion" id="tema2-2" data-reveal>
+        <h2 class="ua-seccion__titulo">2.2 <em>Sharding</em>: criterios, beneficios, costos y desafíos</h2>
+      </section>
+
+      <p data-reveal>El <em>sharding</em> distribuye horizontalmente los datos entre nodos y añade una dimensión de coordinación que no existe cuando todos los datos residen en un único nodo. La decisión debe considerar la <em>shard key</em>, distribución de carga, reequilibrio, consultas que atraviesan múltiples <em>shards</em>, crecimiento esperado, tolerancia a fallos y complejidad operacional. No todo problema de rendimiento requiere <em>sharding</em>: si el cuello de botella puede resolverse mediante modelado, índices, particionado, caché o escalamiento vertical, distribuir los datos puede introducir complejidad innecesaria (Kleppmann, 2017; Dehghani, 2022).</p>
+      <p data-reveal>En el siguiente video se explica cómo el <em>sharding</em> distribuye los datos entre nodos, cuáles son sus estrategias de distribución y qué implica el rebalanceo cuando el sistema crece.</p>
+
+      <!-- Video (catálogo) · Vimeo, enlace del Word. Llamado: «Instrucción:» del Word. «Leyenda:» no se muestra; su valor sí,
+           con su cursiva. EDITORIAL · el title del iframe sale de la leyenda. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://player.vimeo.com/video/1254524566" title="Sharding: estrategias de distribución y rebalanceo" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <em>Sharding</em>: estrategias de distribución y rebalanceo
+        </figcaption>
+      </figure>
+
+      <p data-reveal>La siguiente tabla sintetiza el comportamiento y los costos de cada estrategia de distribución.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 5 con Nota y Fuente -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 5</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Estrategias de sharding: comportamiento y costos</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Estrategia</strong></th><th><strong>Ventaja principal</strong></th><th><strong>Costo o riesgo característico</strong></th><th><strong>Cuándo resulta apropiada</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Por rango</td><td>Consultas por intervalo resueltas en un solo nodo o en pocos.</td><td>Nodo caliente cuando la clave es temporal o creciente.</td><td>Datos consultados por intervalos y con carga repartida a lo largo del rango.</td></tr>
+            <tr><td>Por hash</td><td>Reparto uniforme de datos y de carga entre los nodos.</td><td>Toda consulta por intervalo debe alcanzar a todos los nodos.</td><td>Acceso predominante por clave exacta, como el identificador de un cliente.</td></tr>
+            <tr><td>Por directorio</td><td>Control explícito de la ubicación y posibilidad de aislar inquilinos grandes.</td><td>Componente adicional que debe ser consistente y de alta disponibilidad.</td><td>Plataformas multiinquilino con tamaños muy desiguales entre clientes.</td></tr>
+            <tr><td>Hash consistente</td><td>Movimiento acotado de datos al agregar o retirar nodos.</td><td>Mismo límite que el hash respecto de las consultas por intervalo.</td><td>Entornos donde el número de nodos cambia con frecuencia.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> La elección de la clave de distribución importa más que la elección de la estrategia: una clave con distribución desigual produce nodos calientes en cualquiera de ellas.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de Kleppmann (2017).</p>
+      </figure>
+
+      <p data-reveal>Los costos del <em>sharding</em> se subestiman con regularidad, y conviene enumerarlos porque cada uno se traduce en trabajo permanente.</p>
+
+      <!-- Pestañas verticales (catálogo): «Pestaña N» y «Título del contenido:» no se muestran; el valor de «Título del
+           contenido:» es el título de cada panel (sin negrilla en el Word). Llamado: «Instrucción:» del Word. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Costos del <em>sharding</em></h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs ova-tabs--vertical" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><strong>Consultas entre nodos</strong></button>
+          <button class="ova-tabs__btn"><strong>Uniones</strong></button>
+          <button class="ova-tabs__btn"><strong>Transacciones distribuidas</strong></button>
+          <button class="ova-tabs__btn"><strong>Unicidad global</strong></button>
+          <button class="ova-tabs__btn"><strong>Rebalanceo</strong></button>
+          <button class="ova-tabs__btn"><strong>Operación</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active">
+            <h4>Una capa que reparte y combina</h4>
+            <p>Las <strong>consultas entre nodos</strong> obligan a una capa que reparte la consulta, recolecta resultados parciales y los combina; su latencia queda determinada por el nodo más lento.</p>
+          </div>
+          <div class="ova-tabs__panel">
+            <h4>Datos que viajan por la red</h4>
+            <p>Las <strong>uniones</strong> entre tablas distribuidas por claves distintas exigen mover datos por la red o replicar las tablas pequeñas en todos los nodos.</p>
+          </div>
+          <div class="ova-tabs__panel">
+            <h4>Confirmación en varias fases</h4>
+            <p>Las <strong>transacciones distribuidas</strong> requieren protocolos de confirmación en varias fases, con costo y con modos de falla propios.</p>
+          </div>
+          <div class="ova-tabs__panel">
+            <h4>Identificadores generados fuera de la base</h4>
+            <p>La <strong>unicidad global</strong> deja de estar garantizada por una secuencia del motor y obliga a identificadores generados fuera de la base ―aquí reaparece la decisión sobre identificadores ordenados en el tiempo que trabajó en la unidad 1―.</p>
+          </div>
+          <div class="ova-tabs__panel">
+            <h4>Mover datos con el sistema en operación</h4>
+            <p>El <strong>rebalanceo</strong> al agregar nodos implica mover datos mientras el sistema opera.</p>
+          </div>
+          <div class="ova-tabs__panel">
+            <h4>Una operación que se multiplica</h4>
+            <p>La <strong>operación</strong> se multiplica: respaldos coordinados, cambios de esquema aplicados en todos los nodos, monitoreo por nodo y diagnóstico de incidentes que pueden afectar a un solo fragmento.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Tres de esos costos merecen desarrollo porque determinan si el sistema resultante será operable. El primero es la generación de identificadores. Sin un nodo central que administre una secuencia, los identificadores deben generarse de forma distribuida y seguir siendo únicos; la alternativa más simple es un identificador ordenado en el tiempo como el que trabajó en la Unidad 1, que conserva localidad en los índices sin requerir coordinación. Evite el patrón de asignar rangos de secuencia a cada nodo: funciona hasta que un nodo se reinicia y alguien reutiliza un rango.</p>
+      <p data-reveal>El segundo es la transacción que abarca varios nodos. El protocolo de confirmación en dos fases garantiza atomicidad, pero mantiene bloqueados los recursos de todos los participantes mientras dura la coordinación y deja el sistema expuesto si el coordinador falla entre ambas fases. Por eso, en la mayoría de los diseños distribuidos actuales se evita: la estrategia habitual consiste en definir los límites de la transacción de modo que toda operación atómica ocurra dentro de un solo fragmento —eligiendo la clave de distribución precisamente para lograrlo— y resolver las operaciones que cruzan fragmentos mediante una secuencia de pasos con compensación, aceptando que el sistema atraviesa estados intermedios visibles. Esa aceptación es una decisión del negocio, no del ingeniero, y debe quedar escrita.</p>
+      <p data-reveal>El tercero es la capa de enrutamiento, que traduce cada consulta en la ubicación del fragmento correspondiente. Puede residir en la biblioteca cliente, en un servicio intermedio o en el propio motor cuando este ofrece distribución nativa. Cada opción desplaza el problema a un lugar distinto: en el cliente, cada aplicación debe actualizarse cuando cambia el mapa de fragmentos; en un servicio intermedio, aparece un componente crítico que debe ser altamente disponible; en el motor, se gana simplicidad a cambio de dependencia. Ninguna es gratuita, y elegir sin advertirlo suele significar haber elegido la primera por omisión.</p>
+
+      <!-- Aviso sin rótulo en el Word: subtítulo con viñeta nivel 2 y texto corrido (C3). ERRORES-ORIGEN F7 (no bloquea): este
+           «Importante» se repite palabra por palabra más abajo, allá con rótulo «Bloque destacado - fondo de color». Van los dos, literales. -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Importante</h3>
+      <p data-reveal>Antes de aprobar <em>sharding</em>, documente el cuello de botella y evalúe las alternativas más sencillas que realmente atienden ese requisito. Justifique con evidencia por qué corregir consultas, separar cargas, particionar o ampliar recursos resulta suficiente o insuficiente. No es obligatorio ejecutar opciones que no resuelven el problema; sí es obligatorio explicar los costos de coordinación, migración y operación de la distribución.</p>
+
+      <p data-reveal>A continuación, se presenta un caso de aplicación mediante el cual se evidencia cómo se recorre esa escalera con evidencia en un contexto peruano concreto.</p>
+
+      <!-- Pestañas - línea (catálogo): «Pestaña N» no se muestra. Sin «Vincular imagen» en ninguna pestaña: la pieza pone un
+           icono al lado del texto (como gov-u03-aca). Llamado: «Instrucción:» del Word. EDITORIAL · los iconos, decorativos
+           (de corrido, a confirmar). -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Ejemplo contextualizado: una plataforma de historias clínicas</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><strong>El problema</strong></button>
+          <button class="ova-tabs__btn"><strong>Consultas y particionado</strong></button>
+          <button class="ova-tabs__btn"><strong>Réplica y escalado</strong></button>
+          <button class="ova-tabs__btn"><strong>La decisión registrada</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><div class="ova-tabs__media">
+            <div><p>Una plataforma de gestión de historias clínicas que atiende a 38 clínicas privadas en Lima, Arequipa y Piura llegó a 2,1 TB en su base transaccional y a 900 consultas por segundo en horario de atención, con un percentil 95 de 1 400 ms frente a un objetivo de 400 ms. El equipo propuso <em>sharding</em> por clínica. La dirección técnica exigió recorrer la escalera y documentar cada peldaño.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:speedometer-slow"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>El primer paso mostró que tres consultas concentraban el 62 % del tiempo total y que dos de ellas carecían de índice adecuado: corregirlas bajó el percentil 95 a 780 ms en una semana. El segundo paso particionó la tabla de atenciones por mes, lo que redujo el volumen consultado habitualmente al 4 % del total y llevó el percentil a 520 ms, y además hizo operable la política de retención.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:table-split-cell"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>El tercer paso derivó los reportes gerenciales a una réplica de lectura con un desfase tolerado de dos minutos, acordado por escrito con la dirección médica; el percentil bajó a 340 ms y se cumplió el objetivo. El cuarto peldaño ―escalado vertical― quedó documentado como disponible pero no necesario.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:database-sync-outline"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>El <em>sharding</em> no se ejecutó, y la decisión se registró junto con la condición de que obligaría a revisarla: superar las 2 000 consultas por segundo sostenidas o los 6 TB de datos activos. El costo total fue de tres semanas de trabajo, frente a los cuatro meses estimados para la distribución entre nodos.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:file-document-check-outline"></iconify-icon></div>
+          </div></div>
+        </div>
+      </div>
+
+      <p data-reveal>Note que ese resultado no se obtuvo por conocer más tecnologías, sino por haber exigido una medición en cada peldaño. La distribución entre nodos habría funcionado también, pero habría entregado un sistema mucho más caro de operar para una organización que no lo necesitaba. Conviene además reconocer el riesgo que el equipo evitó al no elegir la clínica como clave de distribución: si tres de las treinta y ocho concentran la mitad de las atenciones, esa clave produce nodos calientes desde el primer día.</p>
+
+      <!-- Aviso sin rótulo en el Word: subtítulo con viñeta nivel 2 y texto corrido (C3). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Para tener en cuenta</h3>
+      <p data-reveal>Al evaluar una clave de distribución, <strong>mida la distribución real antes de decidir</strong>, no la distribución que el dominio sugiere. Cuente cuántas filas y cuántas consultas corresponden a cada valor de la clave candidata y observe el desbalance entre el valor más frecuente y la mediana. Una relación cercana a uno indica reparto sano; una relación de diez o más anticipa nodos calientes. Cuando el desbalance es inevitable porque el negocio está concentrado ―pocos clientes muy grandes―, la estrategia por directorio permite aislar a esos clientes en nodos dedicados, que es exactamente para lo que existe. Decidir la clave con una consulta de conteo cuesta minutos; descubrir el desbalance en producción cuesta una migración.</p>
+
+      <p data-reveal>Por último, conviene vigilar la salud de la distribución con la misma disciplina con que se vigila la latencia. Tres indicadores bastan y pueden revisarse mensualmente: el tamaño de la partición o del fragmento más grande comparado con la mediana, que anticipa desbalances; el número total de particiones y su tamaño medio, que anticipa el sobreparticionado; y la proporción de consultas críticas que efectivamente podan, obtenida de una muestra de planes de ejecución. Un tablero con esos tres indicadores evita el escenario más común en plataformas de tamaño medio, que no es un diseño equivocado desde el inicio, sino un diseño correcto que dejó de serlo porque los datos y las consultas cambiaron y nadie volvió a mirarlo.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Importante» (azul). ERRORES-ORIGEN F7 (no bloquea): repite el
+           «Importante» de arriba; va literal, con su pieza. El Word no trae Nota de icono: el mismo del «Importante» del tema 1.
+           EDITORIAL · el icono. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--importante">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-circle-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Importante</strong></h4>
+            <p>Antes de aprobar <em>sharding</em>, documente el cuello de botella y evalúe las alternativas más sencillas que realmente atienden ese requisito. Justifique con evidencia por qué corregir consultas, separar cargas, particionar o ampliar recursos resulta suficiente o insuficiente. No es obligatorio ejecutar opciones que no resuelven el problema; sí es obligatorio explicar los costos de coordinación, migración y operación de la distribución.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aviso sin rótulo en el Word: subtítulo con viñeta nivel 2 y texto corrido (C3). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Criterio de aceptación</h3>
+      <p data-reveal>Una decisión es aceptable cuando identifica el problema y declara criterios pertinentes al mecanismo elegido. Para particionado, verifique número y tamaño de fragmentos, poda donde corresponda, retención y costo de planificación. Para <em>sharding</em>, verifique distribución de datos y actividad, consultas multinodo, identidad global y rebalanceo. Compare métricas antes y después bajo la misma carga y documente los efectos en escritura y costo. Los límites de desbalance deben justificarse para el caso, no asumirse como universales.</p>
+
+      <p data-reveal>Con los datos ya divididos y distribuidos, queda la última pregunta de la unidad: cómo se copian esos datos para sostener la disponibilidad y absorber la carga de lectura, y cómo se demuestra que el conjunto rinde según lo prometido. Ese es el objeto del tercer tema.</p>
+      <p data-reveal><strong>La replicación también debe respetar los requisitos de consistencia y disponibilidad declarados en la unidad 1.</strong> No se trata de copiar datos porque exista la capacidad técnica, sino de demostrar qué problema de continuidad o lectura resuelve la copia, qué desfase introduce y cómo se verificará su aceptación.</p>
+      <p data-reveal>Compruebe lo aprendido en este tema con la siguiente actividad.</p>
+
+      <!-- Relacionar (catálogo). «Título:» e «Instrucción:» (va como llamado) no se muestran. La raya «—» que separa cada par
+           en el Word no se muestra; la segunda columna va en otro orden para que el ejercicio no quede resuelto. Sin «Acierto:»
+           ni «Error:»: las frases son las del componente. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Estrategias de <em>sharding</em> y cuándo resultan apropiadas</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en un elemento y después en el que le corresponde. La letra de la izquierda aparecerá en la tarjeta que usted una. Para cambiar una unión, vuelva a hacer clic en uno de los dos elementos.</p>
+      <div class="ova-empar" data-reveal>
+        <div class="ova-empar__col">
+          <button class="ova-empar__item" data-ova-match="A">Por rango</button>
+          <button class="ova-empar__item" data-ova-match="B">Por hash</button>
+          <button class="ova-empar__item" data-ova-match="C">Por directorio</button>
+          <button class="ova-empar__item" data-ova-match="D">Hash consistente</button>
+        </div>
+        <div class="ova-empar__col">
+          <button class="ova-empar__item" data-ova-match="C">Plataformas multiinquilino con tamaños muy desiguales entre clientes.</button>
+          <button class="ova-empar__item" data-ova-match="A">Datos consultados por intervalos y con carga repartida a lo largo del rango.</button>
+          <button class="ova-empar__item" data-ova-match="D">Entornos donde el número de nodos cambia con frecuencia.</button>
+          <button class="ova-empar__item" data-ova-match="B">Acceso predominante por clave exacta, como el identificador de un cliente.</button>
+        </div>
+      </div>
+
+<!-- ova:extras -->
+<style>
+  /* Estilo propio de esta pantalla (andina/dpa-u02-adr · tema2). No toca el motor ni la piel. Mismas reglas que tema1.
+     Nota y Fuente de las tablas sin cursiva (pedido del cliente, 2026-11-23; el Word no las trae en cursiva) hasta
+     KIT-022 #9. */
+  .ova-apa-tabla__nota, .ova-apa-tabla__fuente { font-style: normal; }
+  /* Rótulo de pieza a peso normal: en el Word el valor de «Título:» no va en negrilla (C20). */
+  .ova-rotulo.dpa-rotulo--normal { font-weight: 400; }
+  /* PARCHE · «Bloque destacado - simple» en celular (C18): la regla general de celular de .ova-destacado devuelve la
+     columna del icono, que aquí no existe. Se quita cuando se corrija motor/catalogo/catalogo.css. */
+  @media (max-width: 720px) { .ova-destacado--sin-icono { grid-template-columns: minmax(0, 1fr); } }
+  /* Tarjetas que giran: 40 px antes del párrafo siguiente y, con cuatro tarjetas, 2 × 2 desde 721 px (la pieza reparte
+     en tres columnas y dejaba una sola en la segunda fila); el reverso, centrado en alto. Las mismas reglas de
+     gov-u03-aca tema2. De corrido, a confirmar. */
+  .ova-giros--con-aire { margin-bottom: 40px !important; }
+  @media (min-width: 721px) {
+    .ova-giros:has(> .ova-giro:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .ova-giro__dorso { justify-content: center; }
+  /* DISEÑO: el rótulo del listado de pasos, a 28 px de su pieza (como rótulo → tarjetas en tema1); la regla de ritmo de
+     la piel lo dejaba a 40, igual que del párrafo anterior (revisión del diagramador). De corrido, a confirmar. */
+  .ova-screen .ova-rotulo + .ova-stepper { margin-top: 28px; }
+</style>
