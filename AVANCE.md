@@ -1,4 +1,4 @@
-# Avance · Arquitecturas de datos, rendimiento y escalabilidad · 2026-12-13
+# Avance · Arquitecturas de datos, rendimiento y escalabilidad · 2026-12-14
 
 Esta entrega es un avance: lo que sigue está detenido y llega en una entrega siguiente.
 
@@ -15,7 +15,4 @@ Esta entrega es un avance: lo que sigue está detenido y llega en una entrega si
 - `ERRORES-ORIGEN-2026-12-13.md`: F5 (Corregir) · pendiente
 - `ERRORES-ORIGEN-2026-12-13.md`: F6 (Corregir) · pendiente
 - `ERRORES-ORIGEN-2026-12-13.md`: F7 (Corregir) · pendiente
-
-## Auditoría
-
-- `ESTADO.md`: Auditoría completa: pendiente (corre /ova-auditar andina/dpa-u02-adr)
+- `ERRORES-ORIGEN-2026-12-13.md`: P1 (Pregunta) · pendiente

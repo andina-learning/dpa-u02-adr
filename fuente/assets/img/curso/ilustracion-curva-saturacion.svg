@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img"
+     aria-label="Una gráfica con la carga en el eje horizontal y la latencia en el vertical. La curva sube casi recta durante la mayor parte del recorrido y, al acercarse a una línea punteada vertical rotulada «saturación», se dobla y sube casi vertical, en amarillo. Dos escalones del mismo ancho marcan el mismo aumento de carga: lejos de la saturación la latencia sube apenas; junto a ella sube varias veces más.">
+  <!-- Ilustración de marca · Universidad Andina Virtual · dpa-u02-adr · tema 3 (cuerpo · 3.2, después del «Importante»)
+       Concepto (DI, «Importante» de 3.2): «Mientras la utilización de un recurso se mantiene moderada, aumentar la carga
+       aumenta la latencia de forma casi proporcional; pero al acercarse a la saturación, la espera en cola crece de manera
+       abrupta y un incremento pequeño de tráfico multiplica el tiempo de respuesta.»
+       La curva es esquemática: sin cifras ni marcas en los ejes, porque el Word no da ninguna. Los dos escalones tienen
+       el mismo ancho (el mismo incremento de carga). Único amarillo: el tramo abrupto de la curva.
+       Rótulos, literales del DI: «carga», «latencia», «saturación». Guion en insumos/ILUSTRACIONES-tema3.md. -->
+  <defs>
+    <linearGradient id="ilu-curva-saturacion-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <clipPath id="ilu-curva-saturacion-corte"><rect width="1200" height="420" rx="18"/></clipPath>
+    <filter id="ilu-curva-saturacion-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#ilu-curva-saturacion-corte)">
+    <rect width="1200" height="420" fill="url(#ilu-curva-saturacion-fondo)"/>
+    <circle cx="880" cy="150" r="240" fill="#FFFFFF" opacity=".45"/>
+
+    <!-- ══ El panel de la gráfica ══ -->
+    <rect x="130" y="24" width="940" height="372" rx="14" fill="#FFFFFF" stroke="#00417B" stroke-width="3" filter="url(#ilu-curva-saturacion-sombra)"/>
+
+    <!-- la saturación: el límite al que la curva se acerca -->
+    <line x1="922" y1="62" x2="922" y2="340" stroke="#00417B" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 10"/>
+
+    <!-- los ejes, sin cifras ni marcas -->
+    <path d="M232 56V340H1000" fill="none" stroke="#132B41" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>
+
+    <!-- ══ El mismo incremento de carga, dos veces: dos escalones del mismo ancho ══ -->
+    <path d="M418.3 300.7H480.4V290.1Z" fill="#3FC0F0" opacity=".28"/>
+    <path d="M842.6 208.5H904.8V94.9Z" fill="#3FC0F0" opacity=".28"/>
+    <g fill="none" stroke="#00417B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M418.3 300.7H480.4V290.1"/>
+      <path d="M842.6 208.5H904.8V94.9"/>
+    </g>
+
+    <!-- ══ La curva: casi proporcional mientras la utilización es moderada… ══ -->
+    <polyline points="232.0,331.7 239.6,330.5 247.3,329.2 254.9,327.9 262.5,326.7 270.2,325.4 277.8,324.2 285.4,322.9 293.1,321.6 300.7,320.4 308.3,319.1 316.0,317.8 323.6,316.6 331.2,315.3 338.9,314.0 346.5,312.7 354.1,311.5 361.8,310.2 369.4,308.9 377.0,307.6 384.7,306.4 392.3,305.1 399.9,303.8 407.6,302.5 415.2,301.2 422.8,299.9 430.5,298.6 438.1,297.3 445.7,296.0 453.4,294.7 461.0,293.4 468.6,292.1 476.3,290.8 483.9,289.5 491.5,288.2 499.2,286.9 506.8,285.6 514.4,284.2 522.1,282.9 529.7,281.6 537.3,280.2 545.0,278.9 552.6,277.6 560.2,276.2 567.9,274.8 575.5,273.5 583.1,272.1 590.8,270.7 598.4,269.3 606.0,268.0 613.7,266.6 621.3,265.1 628.9,263.7 636.6,262.3 644.2,260.9 651.8,259.4 659.5,257.9 667.1,256.5 674.7,255.0 682.4,253.4 690.0,251.9 697.6,250.3 705.3,248.8 712.9,247.2 720.5,245.5 728.2,243.9 735.8,242.2 743.4,240.4 751.1,238.6 758.7,236.8 766.3,234.9 774.0,232.9 781.6,230.8 789.2,228.7 796.9,226.4 804.5,224.0 812.1,221.4 819.8,218.6 827.4,215.6 835.0,212.3 842.6,208.5" fill="none" stroke="#3A93D0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- …y abrupta al acercarse a la saturación: ÚNICO AMARILLO -->
+    <polyline points="842.6,208.5 843.5,208.1 844.3,207.7 845.1,207.2 845.9,206.8 846.7,206.3 847.5,205.9 848.4,205.4 849.2,204.9 850.0,204.4 850.8,203.9 851.6,203.4 852.4,202.9 853.2,202.4 854.1,201.9 854.9,201.3 855.7,200.8 856.5,200.2 857.3,199.6 858.1,199.1 859.0,198.5 859.8,197.9 860.6,197.3 861.4,196.6 862.2,196.0 863.0,195.3 863.8,194.6 864.7,194.0 865.5,193.2 866.3,192.5 867.1,191.8 867.9,191.0 868.7,190.3 869.5,189.5 870.4,188.6 871.2,187.8 872.0,186.9 872.8,186.0 873.6,185.1 874.4,184.2 875.3,183.2 876.1,182.2 876.9,181.2 877.7,180.1 878.5,179.0 879.3,177.9 880.1,176.7 881.0,175.5 881.8,174.3 882.6,173.0 883.4,171.6 884.2,170.2 885.0,168.7 885.8,167.2 886.7,165.6 887.5,164.0 888.3,162.2 889.1,160.4 889.9,158.5 890.7,156.5 891.6,154.4 892.4,152.2 893.2,149.9 894.0,147.5 894.8,144.9 895.6,142.2 896.4,139.3 897.3,136.2 898.1,132.9 898.9,129.4 899.7,125.7 900.5,121.7 901.3,117.4 902.1,112.7 903.0,107.6 903.8,102.1 904.6,96.1 905.4,89.5 906.2,82.3 907.0,74.3 907.9,65.3" fill="none" stroke="#F0B443" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#FFFFFF" stroke="#00417B" stroke-width="3">
+      <circle cx="418.3" cy="300.7" r="5.5"/>
+      <circle cx="480.4" cy="290.1" r="5.5"/>
+      <circle cx="842.6" cy="208.5" r="5.5"/>
+      <circle cx="904.8" cy="94.9" r="5.5"/>
+    </g>
+
+    <!-- Los rótulos: las palabras del párrafo -->
+    <g font-family="Manrope, system-ui, sans-serif" font-size="17" font-weight="600" fill="#132B41">
+      <text x="216" y="72" text-anchor="end">latencia</text>
+      <text x="1000" y="372" text-anchor="end">carga</text>
+      <text x="938" y="72">saturación</text>
+    </g>
+  </g>
+</svg>

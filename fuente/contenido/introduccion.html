@@ -13,6 +13,14 @@
            palabras y la pieza pondría numerales que el Word no trae. -->
       <p data-reveal>La idea central de esta unidad es que la escalabilidad se diagnostica antes de comprarse. Cada peldaño de la escalera —corregir la consulta y el modelo, indexar y particionar, replicar lecturas, escalar verticalmente, distribuir entre nodos— resuelve un problema distinto, cuesta más que el anterior y solo se justifica cuando una medición demuestra que el peldaño previo quedó agotado. Saltar directamente al último es la decisión más cara y la más difícil de revertir.</p>
 
+      <!-- Ilustración del agente (.ova-ilustracion, catálogo). Concepto: Introducción, párrafo 1: «Cada peldaño de la escalera… solo se justifica cuando una medición demuestra que el peldaño previo quedó agotado»;
+           va después del párrafo que ilustra. EDITORIAL · pie y texto alternativo no vienen del DI.
+           Guion en insumos/ILUSTRACIONES.md (aprobada por el arquitecto, 2026-12-14). -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-escalera-medicion.svg" alt="Una escalera de cinco peldaños que suben de izquierda a derecha, cada uno más alto que el anterior, rotulados: corregir la consulta y el modelo, indexar y particionar, replicar lecturas, escalar verticalmente y distribuir entre nodos. Al pie de cada subida hay un medidor. Una persona está en el primer peldaño, frente al único medidor amarillo, cuya aguja llegó al tope." />
+        <figcaption>Cinco peldaños, cada uno más costoso que el anterior; antes de subir al siguiente, una medición demuestra que el actual quedó agotado.</figcaption>
+      </figure>
+
       <!-- ERRORES-ORIGEN F2 (no bloquea): la introducción está escrita como cierre («Retenga que su
            adopción…»). Va literal. -->
       <p data-reveal>En el primer tema recorre las arquitecturas analíticas. El almacén de datos impone el esquema en la escritura y entrega consultas rápidas y gobernadas a costa de rigidez; el lago acepta cualquier formato y difiere el esquema a la lectura, con el riesgo de convertirse en un depósito sin trazabilidad. El <em>lakehouse</em> no es un tercer producto, sino una arquitectura que agrega una capa de metadatos transaccionales sobre almacenamiento abierto: de ahí provienen las instantáneas, la evolución de esquema, las transacciones y el viaje en el tiempo. Retenga que su adopción se decide por criterios —duplicación entre lago y almacén, necesidad de actualizar y borrar filas, dependencia de un único proveedor, madurez del equipo— y no por moda. Sobre el procesamiento, la regla práctica es que la latencia se paga: el flujo continuo tiene sentido cuando una decisión del negocio se degrada en minutos, y el lote sigue siendo la opción correcta para la mayoría de los tableros.</p>
@@ -55,3 +63,11 @@
       </section>
 
       <!-- «Desarrollo de contenidos»: separador estructural del Word antes de los temas; no se maqueta. -->
+
+<!-- ova:extras -->
+<style>
+  /* Estilo propio de esta pantalla (andina/dpa-u02-adr · introduccion). No toca el motor ni la piel. */
+  /* Lupa de la ilustración colgada de la esquina en el celular, como en gov-u01-irp, gov-u02-ddd, pae-u01-fpta y dpa-u01-mep:
+     dentro del dibujo, a 390 px, tapaba parte de la ilustración (captura del 2026-12-14). Candidata a la piel de Andina por REQ. */
+  @media (max-width: 720px) { .ova-ilustracion .ova-ampliar { top: -12px; right: -6px; } }
+</style>

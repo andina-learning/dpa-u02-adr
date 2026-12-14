@@ -27,6 +27,15 @@
       <p data-reveal><strong>Particionar</strong> es dividir una tabla lógica en fragmentos físicos más pequeños que el motor administra por separado, conservando la apariencia de una sola tabla para quien consulta. La división puede ser <strong>vertical</strong>, separando columnas en tablas distintas ―útil cuando un grupo de columnas es muy grande y poco consultado, como un documento adjunto o una traza completa―, u <strong>horizontal</strong>, separando filas según el valor de una o más columnas. El particionado horizontal es el que interesa aquí, porque es el que permite que una consulta lea una fracción del volumen total.</p>
       <p data-reveal>Conviene precisar el caso del particionado vertical, que se menciona poco y resuelve un problema concreto. En la tabla de ventas de Kantu existe una columna que almacena la representación completa del comprobante electrónico en formato estructurado: ocupa varios kilobytes por fila, se conserva por obligación tributaria y se consulta en menos del uno por ciento de las operaciones. Mantenerla junto a las columnas numéricas obliga al motor a leer páginas mucho más grandes en cada consulta analítica, aunque nunca proyecte esa columna. Separarla en una tabla propia, vinculada por la clave del comprobante, reduce de manera sustancial el volumen que recorren las consultas frecuentes sin perder la información. Los motores relacionales aplican de manera automática una versión de esta idea para valores muy grandes, desplazándolos a un almacenamiento secundario, pero conviene decidirlo de forma explícita cuando el patrón de acceso es tan desigual como en este ejemplo.</p>
       <p data-reveal>El beneficio depende por completo de un mecanismo llamado <strong>poda de particiones</strong>: el motor examina el predicado de la consulta y descarta de antemano las particiones que no pueden contener filas que lo satisfagan. Si la consulta filtra por un rango de fechas y la tabla está particionada por fecha, el motor leerá solo las particiones del rango. Si la consulta filtra por producto y la tabla está particionada por fecha, el motor leerá todas las particiones y habrá pagado la complejidad del particionado sin obtener ninguna reducción de trabajo. De ahí se desprende la regla central del subtema, que conviene memorizar:</p>
+
+      <!-- Ilustración del agente (.ova-ilustracion, catálogo). Concepto: 2.1, párrafo de la poda de particiones: «Si la consulta filtra por un rango de fechas… el motor leerá todas las particiones»;
+           va después del párrafo que ilustra. EDITORIAL · pie y texto alternativo no vienen del DI.
+           Guion en insumos/ILUSTRACIONES.md (aprobada por el arquitecto, 2026-12-14). -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-poda-de-particiones.svg" alt="La misma tabla dibujada dos veces, como una fila de ocho hojas de calendario: sus particiones por fecha. A la izquierda, con el rótulo «filtra por un rango de fechas», el filtro baja a una franja amarilla que cubre solo dos hojas seguidas; esas dos están en color y las otras seis, apagadas y con contorno punteado. Debajo dice «solo las particiones del rango». A la derecha, con el rótulo «filtra por producto», el filtro baja a una franja que cubre las ocho hojas, todas en color. Debajo dice «todas las particiones»." />
+        <figcaption>La misma tabla, particionada por fecha: con el filtro por fechas el motor lee solo las particiones del rango; con el filtro por producto, todas.</figcaption>
+      </figure>
+
       <!-- Regla central del subtema: párrafo propio en el Word, sin rótulo ni negrilla. Va como párrafo (C15: sin piezas propias). -->
       <p data-reveal>La clave de partición debe coincidir con el predicado más frecuente y selectivo de las consultas, no con la columna que parece más natural del dominio.</p>
       <p data-reveal>Las estrategias disponibles responden a formas distintas de agrupar.</p>
@@ -397,4 +406,7 @@ DROP TABLE linea_venta_2026_09;</code></pre>
   /* DISEÑO: el rótulo del listado de pasos, a 28 px de su pieza (como rótulo → tarjetas en tema1); la regla de ritmo de
      la piel lo dejaba a 40, igual que del párrafo anterior (revisión del diagramador). De corrido, a confirmar. */
   .ova-screen .ova-rotulo + .ova-stepper { margin-top: 28px; }
+  /* Lupa de la ilustración colgada de la esquina en el celular, como en gov-u01-irp, gov-u02-ddd, pae-u01-fpta y dpa-u01-mep:
+     dentro del dibujo, a 390 px, tapaba parte de la ilustración (captura del 2026-12-14). Candidata a la piel de Andina por REQ. */
+  @media (max-width: 720px) { .ova-ilustracion .ova-ampliar { top: -12px; right: -6px; } }
 </style>

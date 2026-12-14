@@ -223,6 +223,14 @@
       <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal>Importante</h3>
       <p data-reveal>El comportamiento de un sistema bajo carga <strong>no es lineal</strong>. Mientras la utilización de un recurso se mantiene moderada, aumentar la carga aumenta la latencia de forma casi proporcional; pero al acercarse a la saturación, la espera en cola crece de manera abrupta y un incremento pequeño de tráfico multiplica el tiempo de respuesta. Esta es la razón por la cual un sistema que funcionó bien durante meses colapsa en una campaña que solo duplicó el tráfico. La consecuencia práctica es que el objetivo de utilización es tan importante como el objetivo de latencia: dimensionar para operar cerca del límite equivale a garantizar que el primer pico de demanda se convierta en incidente.</p>
 
+      <!-- Ilustración del agente (.ova-ilustracion, catálogo). Concepto: 3.2, aviso «Importante»: «Mientras la utilización de un recurso se mantiene moderada… un incremento pequeño de tráfico multiplica el tiempo de respuesta»;
+           va después del párrafo que ilustra. EDITORIAL · pie y texto alternativo no vienen del DI.
+           Guion en insumos/ILUSTRACIONES.md (aprobada por el arquitecto, 2026-12-14). -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-curva-saturacion.svg" alt="Gráfica de latencia contra carga: la curva sube casi recta y, al acercarse a la línea punteada de la saturación, se dobla y sube casi vertical. Dos escalones del mismo ancho muestran que el mismo aumento de carga apenas sube la latencia lejos de la saturación y la multiplica junto a ella." />
+        <figcaption>La latencia sube casi en proporción a la carga mientras la utilización es moderada; al acercarse a la saturación, el mismo incremento la multiplica.</figcaption>
+      </figure>
+
       <p data-reveal>En un sistema estable, la ley de Little relaciona solicitudes medias dentro del sistema, tasa media de llegada y tiempo medio de permanencia: L = λ × W. Con 520 solicitudes/s y 0,04 s de permanencia media, L = 20,8 solicitudes; con 0,08 s, L = 41,6. Estas cifras incluyen trabajo en servicio y en espera dentro del límite elegido. No determinan por sí solas el número de conexiones: mida servicio, colas y recursos para dimensionarlo; no sustituya W por un percentil.</p>
       <p data-reveal>De esa misma relación se desprende una recomendación operativa contraintuitiva: <strong>limitar la concurrencia suele mejorar el tiempo de respuesta</strong>. Un motor relacional atendiendo trescientas conexiones activas sobre ocho núcleos dedica una parte creciente del trabajo a alternar entre procesos y a disputar bloqueos; con un agrupador de conexiones que mantenga, por ejemplo, entre veinte y cuarenta conexiones activas y encole el resto, el trabajo útil aumenta y el percentil 95 baja, aunque a primera vista parezca que se está restringiendo el servicio. Esta es una de las intervenciones de mejor relación entre costo y efecto en plataformas de tamaño medio, y casi siempre precede a cualquier discusión sobre ampliar la máquina.</p>
       <p data-reveal>Con el objetivo definido y las cargas caracterizadas, la evaluación sigue un procedimiento de siete pasos que resiste la presión de una campaña.</p>
@@ -362,20 +370,19 @@
       <p data-reveal>Existe además un patrón de razonamiento que conviene reconocer porque parece riguroso y no lo es. Obsérvelo en la siguiente situación.</p>
 
       <!-- Bloque destacado - fondo claro (catálogo) · «Contraejemplo». El Word no trae Nota de icono: uno decorativo
-           (EDITORIAL · de corrido, a confirmar). Dentro, solo el párrafo etiquetado (C2); «La revisión posterior
-           mostró…», que cierra el caso, queda fuera como texto corrido (de corrido, a confirmar: la alternativa es
-           meter los dos). -->
+           (EDITORIAL · de corrido, a confirmar). Dentro van los dos párrafos, literales: el etiquetado y «La revisión
+           posterior mostró…», que es el desenlace del mismo ejemplo y no se entiende solo. Decisión del arquitecto
+           (2026-12-14): excepción del criterio C2. Ninguno de los dos trae negrilla en el Word. -->
       <div class="ova-destacados" data-reveal>
         <div class="ova-destacado">
           <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:not-equal-variant"></iconify-icon></span>
           <div>
             <h4 class="ova-destacado__titulo"><strong>Contraejemplo</strong></h4>
             <p>Una empresa de distribución mayorista enfrentaba un tablero de ventas que tardaba 40 segundos en cargar. El equipo midió, identificó que la consulta recorría toda la historia y decidió migrar a una plataforma analítica gestionada, con un proyecto de tres meses. La migración se ejecutó y el tablero pasó a cargar en 6 segundos, con lo que el proyecto se declaró exitoso. Seis meses después el tablero volvió a tardar 28 segundos y la factura mensual se había duplicado.</p>
+            <p>La revisión posterior mostró que la consulta seguía recorriendo toda la historia: el tablero había mejorado porque la nueva plataforma aplicaba más cómputo al mismo trabajo innecesario, y ese trabajo crecía con los datos. Un filtro por periodo y una tabla particionada por mes habrían entregado el mismo resultado en dos días. Contraste esta situación con el caso de las historias clínicas presentado en el tema anterior: allí cada peldaño exigió una medición que demostrara el agotamiento del anterior; aquí se midió el síntoma, no la causa, y se compró capacidad para no corregir el diseño. Medir no equivale a diagnosticar.</p>
           </div>
         </div>
       </div>
-
-      <p data-reveal>La revisión posterior mostró que la consulta seguía recorriendo toda la historia: el tablero había mejorado porque la nueva plataforma aplicaba más cómputo al mismo trabajo innecesario, y ese trabajo crecía con los datos. Un filtro por periodo y una tabla particionada por mes habrían entregado el mismo resultado en dos días. Contraste esta situación con el caso de las historias clínicas presentado en el tema anterior: allí cada peldaño exigió una medición que demostrara el agotamiento del anterior; aquí se midió el síntoma, no la causa, y se compró capacidad para no corregir el diseño. Medir no equivale a diagnosticar.</p>
 
       <p data-reveal>La lección que conviene extraer de ese contraste no es que las plataformas gestionadas sean inadecuadas ―con frecuencia son la opción correcta― sino que una migración nunca corrige un diseño deficiente: lo traslada. Y como el trabajo innecesario crece con el volumen de datos, el alivio inicial se consume en pocos meses. De ahí que la forma de comunicar los resultados importe tanto como la intervención técnica misma.</p>
 
@@ -524,4 +531,7 @@
   .ova-screen .ova-rotulo + .ova-escenas { margin-top: 28px; }
   /* «Póngase a prueba»: la lista numerada va dentro del recuadro, a 12 px del párrafo que completa (como dpa-u01-mep). */
   .ova-destacado p + .ova-numerada { margin-top: 12px; }
+  /* Lupa de la ilustración colgada de la esquina en el celular, como en gov-u01-irp, gov-u02-ddd, pae-u01-fpta y dpa-u01-mep:
+     dentro del dibujo, a 390 px, tapaba parte de la ilustración (captura del 2026-12-14). Candidata a la piel de Andina por REQ. */
+  @media (max-width: 720px) { .ova-ilustracion .ova-ampliar { top: -12px; right: -6px; } }
 </style>

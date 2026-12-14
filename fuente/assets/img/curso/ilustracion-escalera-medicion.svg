@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img"
+     aria-label="Una escalera de cinco peldaños que suben de izquierda a derecha, cada uno más alto que el anterior, rotulados: corregir la consulta y el modelo, indexar y particionar, replicar lecturas, escalar verticalmente y distribuir entre nodos. Al pie de cada subida hay un medidor. Una persona está en el primer peldaño, frente al único medidor amarillo, cuya aguja llegó al tope.">
+  <!-- Ilustración de marca · Universidad Andina Virtual · dpa-u02-adr · introducción (después del primer párrafo)
+       Concepto (DI, Introducción, párrafo 1): «Cada peldaño de la escalera —corregir la consulta y el modelo, indexar y
+       particionar, replicar lecturas, escalar verticalmente, distribuir entre nodos— resuelve un problema distinto,
+       cuesta más que el anterior y solo se justifica cuando una medición demuestra que el peldaño previo quedó agotado.»
+       Cinco peldaños, cada uno más alto; un medidor al pie de cada subida (cuatro). Único amarillo: el medidor del
+       primer peldaño, con la aguja en el tope (el peldaño quedó agotado). Los otros tres, sin lectura todavía.
+       Rótulos: las palabras literales del DI. Queda fuera «Saltar directamente al último…» (otra idea).
+       Guion en insumos/ILUSTRACIONES-introduccion.md. -->
+  <defs>
+    <linearGradient id="ilu-escalera-medicion-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <clipPath id="ilu-escalera-medicion-corte"><rect width="1200" height="440" rx="18"/></clipPath>
+    <filter id="ilu-escalera-medicion-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#ilu-escalera-medicion-corte)">
+    <rect width="1200" height="440" fill="url(#ilu-escalera-medicion-fondo)"/>
+    <circle cx="300" cy="120" r="230" fill="#FFFFFF" opacity=".45"/>
+    <!-- ══ La escalera: cinco peldaños, cada uno más alto que el anterior ══ -->
+    <path d="M70 460V330H282V270H494V210H706V150H918V90H1130V460Z" fill="#FFFFFF" filter="url(#ilu-escalera-medicion-sombra)"/>
+    <g stroke="#132B41" stroke-width="2" opacity=".12">
+      <line x1="282" y1="340" x2="282" y2="440"/>
+      <line x1="494" y1="280" x2="494" y2="440"/>
+      <line x1="706" y1="220" x2="706" y2="440"/>
+      <line x1="918" y1="160" x2="918" y2="440"/>
+    </g>
+    <!-- las huellas -->
+    <g fill="#00417B">
+      <rect x="70" y="330" width="212" height="10" rx="3"/>
+      <rect x="282" y="270" width="212" height="10" rx="3"/>
+      <rect x="494" y="210" width="212" height="10" rx="3"/>
+      <rect x="706" y="150" width="212" height="10" rx="3"/>
+      <rect x="918" y="90" width="212" height="10" rx="3"/>
+    </g>
+
+    <!-- ══ Un medidor al pie de cada subida ══ -->
+    <g>
+      <rect x="241" y="312" width="6" height="18" fill="#1C4578"/>
+      <!-- ÚNICO AMARILLO: la medición que demuestra que el peldaño quedó agotado -->
+      <circle cx="244" cy="290" r="24" fill="#F0B443" stroke="#00417B" stroke-width="4"/>
+      <line x1="229.9" y1="288.9" x2="226.1" y2="287.5" stroke="#132B41" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="235.4" y1="281.7" x2="233.1" y2="278.4" stroke="#132B41" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="244.0" y1="279.0" x2="244.0" y2="275.0" stroke="#132B41" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="252.6" y1="281.7" x2="254.9" y2="278.4" stroke="#132B41" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="258.1" y1="288.9" x2="261.9" y2="287.5" stroke="#132B41" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="244" y1="294" x2="256.2" y2="289.6" stroke="#132B41" stroke-width="4" stroke-linecap="round" opacity="1"/>
+      <circle cx="244" cy="294" r="3.5" fill="#132B41"/>
+    </g>
+    <g>
+      <rect x="453" y="252" width="6" height="18" fill="#1C4578"/>
+      <circle cx="456" cy="230" r="24" fill="#FFFFFF" stroke="#3A93D0" stroke-width="4"/>
+      <line x1="441.9" y1="228.9" x2="438.1" y2="227.5" stroke="#3A93D0" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="447.4" y1="221.7" x2="445.1" y2="218.4" stroke="#3A93D0" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="456.0" y1="219.0" x2="456.0" y2="215.0" stroke="#3A93D0" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="464.6" y1="221.7" x2="466.9" y2="218.4" stroke="#3A93D0" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="470.1" y1="228.9" x2="473.9" y2="227.5" stroke="#3A93D0" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="456" y1="234" x2="443.8" y2="229.6" stroke="#3A93D0" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+      <circle cx="456" cy="234" r="3.5" fill="#3A93D0"/>
+    </g>
+    <g>
+      <rect x="665" y="192" width="6" height="18" fill="#1C4578"/>
+      <circle cx="668" cy="170" r="24" fill="#FFFFFF" stroke="#3A93D0" stroke-width="4"/>
+      <line x1="653.9" y1="168.9" x2="650.1" y2="167.5" stroke="#3A93D0" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="659.4" y1="161.7" x2="657.1" y2="158.4" stroke="#3A93D0" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="668.0" y1="159.0" x2="668.0" y2="155.0" stroke="#3A93D0" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="676.6" y1="161.7" x2="678.9" y2="158.4" stroke="#3A93D0" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="682.1" y1="168.9" x2="685.9" y2="167.5" stroke="#3A93D0" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="668" y1="174" x2="655.8" y2="169.6" stroke="#3A93D0" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+      <circle cx="668" cy="174" r="3.5" fill="#3A93D0"/>
+    </g>
+    <g>
+      <rect x="877" y="132" width="6" height="18" fill="#1C4578"/>
+      <circle cx="880" cy="110" r="24" fill="#FFFFFF" stroke="#3A93D0" stroke-width="4"/>
+      <line x1="865.9" y1="108.9" x2="862.1" y2="107.5" stroke="#3A93D0" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="871.4" y1="101.7" x2="869.1" y2="98.4" stroke="#3A93D0" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="880.0" y1="99.0" x2="880.0" y2="95.0" stroke="#3A93D0" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="888.6" y1="101.7" x2="890.9" y2="98.4" stroke="#3A93D0" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="894.1" y1="108.9" x2="897.9" y2="107.5" stroke="#3A93D0" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+      <line x1="880" y1="114" x2="867.8" y2="109.6" stroke="#3A93D0" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+      <circle cx="880" cy="114" r="3.5" fill="#3A93D0"/>
+    </g>
+
+    <!-- ══ Quien sube: en el primer peldaño, frente a su medición ══ -->
+    <circle cx="150" cy="248" r="20" fill="#FFFFFF" stroke="#00417B" stroke-width="6"/>
+    <path d="M130 248A20 20 0 0 1 168 238Q154 245 130 248Z" fill="#00417B"/>
+    <path d="M122 330V302Q122 274 150 274Q178 274 178 302V330Z" fill="#00417B"/>
+  </g>
+
+  <!-- Los rótulos: las palabras del DI -->
+  <g font-family="Manrope, system-ui, sans-serif" font-size="17" font-weight="600" fill="#132B41" text-anchor="middle">
+    <text x="176" y="374">corregir la consulta</text>
+    <text x="176" y="396">y el modelo</text>
+    <text x="388" y="314">indexar</text>
+    <text x="388" y="336">y particionar</text>
+    <text x="600" y="254">replicar</text>
+    <text x="600" y="276">lecturas</text>
+    <text x="812" y="194">escalar</text>
+    <text x="812" y="216">verticalmente</text>
+    <text x="1024" y="134">distribuir</text>
+    <text x="1024" y="156">entre nodos</text>
+  </g>
+</svg>

@@ -53,6 +53,15 @@
       </div>
 
       <p data-reveal>Un <strong>lago de datos</strong> ―<em>data lake</em>― invierte el planteamiento: almacena los datos en su formato de origen sobre un sistema de almacenamiento de objetos barato y difiere el esquema al momento de la lectura. Su ventaja es la flexibilidad y el costo: admite telemetría, registros, texto, imágenes y tablas sin decidir de antemano cómo se consultarán. Su riesgo es igualmente conocido: sin catálogo, sin contratos de datos y sin propietarios definidos, el lago se degrada hasta volverse un depósito en el que nadie confía. La organización habitual por zonas ―una zona cruda que conserva el dato tal como llegó, una zona curada con datos limpios y conformados, y una zona de consumo con conjuntos listos para el negocio― existe precisamente para evitar esa degradación, y funciona solo si cada zona tiene reglas de entrada explícitas.</p>
+
+      <!-- Ilustración del agente (.ova-ilustracion, catálogo). Concepto: 1.1, párrafo del lago de datos: «La organización habitual por zonas… funciona solo si cada zona tiene reglas de entrada explícitas»;
+           va después del párrafo que ilustra. EDITORIAL · pie y texto alternativo no vienen del DI.
+           Guion en insumos/ILUSTRACIONES.md (aprobada por el arquitecto, 2026-12-14). -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-zonas-del-lago.svg" alt="Tres tarjetas en fila unidas por una línea punteada que avanza de izquierda a derecha. La primera, con el rótulo «zona cruda», guarda piezas distintas y desordenadas: una señal, unos renglones de texto, una imagen, una tabla y unos registros. La segunda, con el rótulo «zona curada», tiene las piezas iguales y alineadas en una cuadrícula. La tercera, con el rótulo «zona de consumo», tiene dos tablas terminadas. Antes de cada tarjeta, la línea pasa por un marco amarillo que lleva encima una lista de comprobación." />
+        <figcaption>Cada zona del lago tiene su propia entrada: el dato pasa de una a otra solo si cumple las reglas de esa zona.</figcaption>
+      </figure>
+
       <p data-reveal>Dehghani (2022) lleva ese argumento un paso más allá al sostener que el cuello de botella de las plataformas analíticas centralizadas no es técnico sino organizativo: cuando un único equipo debe conocer el significado de los datos de todos los dominios, la calidad se degrada; su propuesta consiste en devolver la propiedad del dato al dominio que lo genera, que responde por él como por un producto. Retenga la idea de propiedad por dominio, porque es la que sostiene los contratos de datos y reaparecerá en la unidad 3.</p>
       <p data-reveal>Conviene detenerse en el componente que hace viable al lago como plataforma analítica: el <strong>formato de archivo columnar</strong>. A diferencia de un archivo de texto o de un formato orientado a filas, un archivo columnar agrupa los valores de una misma columna de manera contigua, lo que produce tres efectos concretos.</p>
 
@@ -619,4 +628,7 @@ retain_last =&gt; 100
      pierde la frente de la persona y 04_img el monitor de arriba: se sube el encuadre de esas dos. 02_img queda centrada. */
   .ova-tarjetas--foto > .ova-tarjeta:nth-child(2) > img { object-position: 50% 30%; }
   .ova-tarjetas--foto > .ova-tarjeta:nth-child(3) > img { object-position: 50% 30%; }
+  /* Lupa de la ilustración colgada de la esquina en el celular, como en gov-u01-irp, gov-u02-ddd, pae-u01-fpta y dpa-u01-mep:
+     dentro del dibujo, a 390 px, tapaba parte de la ilustración (captura del 2026-12-14). Candidata a la piel de Andina por REQ. */
+  @media (max-width: 720px) { .ova-ilustracion .ova-ampliar { top: -12px; right: -6px; } }
 </style>

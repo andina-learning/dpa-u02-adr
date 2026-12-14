@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img"
+     aria-label="La misma tabla dibujada dos veces, como una fila de ocho hojas de calendario: sus particiones por fecha. A la izquierda, con el rótulo «filtra por un rango de fechas», el filtro baja a una franja amarilla que cubre solo dos hojas seguidas; esas dos están en color y las otras seis, apagadas y con contorno punteado. Debajo dice «solo las particiones del rango». A la derecha, con el rótulo «filtra por producto», el filtro baja a una franja que cubre las ocho hojas, todas en color. Debajo dice «todas las particiones».">
+  <!-- Ilustración de marca · Universidad Andina Virtual · dpa-u02-adr · tema 2 (cuerpo · 2.1, después del párrafo
+       «El beneficio depende por completo de un mecanismo llamado poda de particiones…» y antes de la regla
+       «La clave de partición debe coincidir…»)
+       Concepto (DI): «Si la consulta filtra por un rango de fechas y la tabla está particionada por fecha, el motor
+       leerá solo las particiones del rango. Si la consulta filtra por producto y la tabla está particionada por
+       fecha, el motor leerá todas las particiones».
+       La misma tabla en las dos escenas: una fila de hojas de calendario (particionada por fecha). Las hojas no se
+       cuentan ni se fechan: el DI no dice cuántas particiones hay ni de qué amplitud; son ocho en las dos, por dibujo.
+       Contorno punteado = lo que el motor descarta de antemano (el mismo código de la familia para «lo que no está»).
+       Único amarillo: la franja del rango, en la escena de la izquierda.
+       Rótulos literales del DI: «filtra por un rango de fechas», «solo las particiones del rango»,
+       «filtra por producto», «todas las particiones». Guion en insumos/ILUSTRACIONES-tema2.md. -->
+  <defs>
+    <linearGradient id="ilu-poda-de-particiones-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <filter id="ilu-poda-de-particiones-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+    <filter id="ilu-poda-de-particiones-sombra-ficha" x="-60%" y="-100%" width="220%" height="400%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="420" rx="18" fill="url(#ilu-poda-de-particiones-fondo)"/>
+  <line x1="600" y1="60" x2="600" y2="360" stroke="#132B41" stroke-width="2" stroke-linecap="round" opacity=".12"/>
+
+  <!-- ══ La consulta filtra por un rango de fechas: el motor lee solo las particiones del rango ══ -->
+  <!-- ÚNICO AMARILLO: el rango -->
+  <rect x="259" y="154" width="122" height="190" rx="16" fill="#F0B443"/>
+  <g>
+    <g opacity=".5">
+      <rect x="87" y="176" width="46" height="150" rx="7" fill="#F5F8FB" stroke="#132B41" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+      <rect x="97" y="169" width="5" height="15" rx="2.5" fill="#132B41" opacity=".6"/>
+      <rect x="118" y="169" width="5" height="15" rx="2.5" fill="#132B41" opacity=".6"/>
+      <g fill="#132B41" opacity=".3"><rect x="96" y="214" width="28" height="8" rx="4"/><rect x="96" y="235" width="28" height="8" rx="4"/><rect x="96" y="256" width="28" height="8" rx="4"/><rect x="96" y="277" width="28" height="8" rx="4"/><rect x="96" y="298" width="28" height="8" rx="4"/></g>
+    </g>
+    <g opacity=".5">
+      <rect x="147" y="176" width="46" height="150" rx="7" fill="#F5F8FB" stroke="#132B41" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+      <rect x="157" y="169" width="5" height="15" rx="2.5" fill="#132B41" opacity=".6"/>
+      <rect x="178" y="169" width="5" height="15" rx="2.5" fill="#132B41" opacity=".6"/>
+      <g fill="#132B41" opacity=".3"><rect x="156" y="214" width="28" height="8" rx="4"/><rect x="156" y="235" width="28" height="8" rx="4"/><rect x="156" y="256" width="28" height="8" rx="4"/><rect x="156" y="277" width="28" height="8" rx="4"/><rect x="156" y="298" width="28" height="8" rx="4"/></g>
+    </g>
+    <g opacity=".5">
+      <rect x="207" y="176" width="46" height="150" rx="7" fill="#F5F8FB" stroke="#132B41" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+      <rect x="217" y="169" width="5" height="15" rx="2.5" fill="#132B41" opacity=".6"/>
+      <rect x="238" y="169" width="5" height="15" rx="2.5" fill="#132B41" opacity=".6"/>
+      <g fill="#132B41" opacity=".3"><rect x="216" y="214" width="28" height="8" rx="4"/><rect x="216" y="235" width="28" height="8" rx="4"/><rect x="216" y="256" width="28" height="8" rx="4"/><rect x="216" y="277" width="28" height="8" rx="4"/><rect x="216" y="298" width="28" height="8" rx="4"/></g>
+    </g>
+    <g opacity=".5">
+      <rect x="387" y="176" width="46" height="150" rx="7" fill="#F5F8FB" stroke="#132B41" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+      <rect x="397" y="169" width="5" height="15" rx="2.5" fill="#132B41" opacity=".6"/>
+      <rect x="418" y="169" width="5" height="15" rx="2.5" fill="#132B41" opacity=".6"/>
+      <g fill="#132B41" opacity=".3"><rect x="396" y="214" width="28" height="8" rx="4"/><rect x="396" y="235" width="28" height="8" rx="4"/><rect x="396" y="256" width="28" height="8" rx="4"/><rect x="396" y="277" width="28" height="8" rx="4"/><rect x="396" y="298" width="28" height="8" rx="4"/></g>
+    </g>
+    <g opacity=".5">
+      <rect x="447" y="176" width="46" height="150" rx="7" fill="#F5F8FB" stroke="#132B41" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+      <rect x="457" y="169" width="5" height="15" rx="2.5" fill="#132B41" opacity=".6"/>
+      <rect x="478" y="169" width="5" height="15" rx="2.5" fill="#132B41" opacity=".6"/>
+      <g fill="#132B41" opacity=".3"><rect x="456" y="214" width="28" height="8" rx="4"/><rect x="456" y="235" width="28" height="8" rx="4"/><rect x="456" y="256" width="28" height="8" rx="4"/><rect x="456" y="277" width="28" height="8" rx="4"/><rect x="456" y="298" width="28" height="8" rx="4"/></g>
+    </g>
+    <g opacity=".5">
+      <rect x="507" y="176" width="46" height="150" rx="7" fill="#F5F8FB" stroke="#132B41" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+      <rect x="517" y="169" width="5" height="15" rx="2.5" fill="#132B41" opacity=".6"/>
+      <rect x="538" y="169" width="5" height="15" rx="2.5" fill="#132B41" opacity=".6"/>
+      <g fill="#132B41" opacity=".3"><rect x="516" y="214" width="28" height="8" rx="4"/><rect x="516" y="235" width="28" height="8" rx="4"/><rect x="516" y="256" width="28" height="8" rx="4"/><rect x="516" y="277" width="28" height="8" rx="4"/><rect x="516" y="298" width="28" height="8" rx="4"/></g>
+    </g>
+  </g>
+  <g filter="url(#ilu-poda-de-particiones-sombra)">
+    <g>
+      <rect x="267" y="176" width="46" height="150" rx="7" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+      <path d="M267 200V183Q267 176 274 176H306Q313 176 313 183V200Z" fill="#00417B"/>
+      <rect x="277" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <rect x="298" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <g fill="#3A93D0"><rect x="276" y="214" width="28" height="8" rx="4"/><rect x="276" y="235" width="28" height="8" rx="4"/><rect x="276" y="256" width="28" height="8" rx="4"/><rect x="276" y="277" width="28" height="8" rx="4"/><rect x="276" y="298" width="28" height="8" rx="4"/></g>
+    </g>
+    <g>
+      <rect x="327" y="176" width="46" height="150" rx="7" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+      <path d="M327 200V183Q327 176 334 176H366Q373 176 373 183V200Z" fill="#00417B"/>
+      <rect x="337" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <rect x="358" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <g fill="#3A93D0"><rect x="336" y="214" width="28" height="8" rx="4"/><rect x="336" y="235" width="28" height="8" rx="4"/><rect x="336" y="256" width="28" height="8" rx="4"/><rect x="336" y="277" width="28" height="8" rx="4"/><rect x="336" y="298" width="28" height="8" rx="4"/></g>
+    </g>
+  </g>
+  <g filter="url(#ilu-poda-de-particiones-sombra-ficha)"><rect x="258" y="62" width="124" height="54" rx="27" fill="#FFFFFF"/></g>
+  <path d="M280 77H306L296 89V101L290 97V89Z" fill="#00417B" stroke="#00417B" stroke-width="2" stroke-linejoin="round"/>
+  <g>
+    <rect x="326" y="76" width="34" height="28" rx="5" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+    <path d="M326 86V81Q326 76 331 76H355Q360 76 360 81V86Z" fill="#00417B"/>
+    <rect x="333" y="71" width="4" height="10" rx="2" fill="#132B41"/>
+    <rect x="349" y="71" width="4" height="10" rx="2" fill="#132B41"/>
+    <rect x="332" y="91" width="22" height="7" rx="3.5" fill="#3A93D0"/>
+  </g>
+  <g fill="none" stroke="#00417B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M320 120V146"/>
+    <path d="M311 138l9 10l9 -10"/>
+  </g>
+  <!-- ══ La consulta filtra por producto: el motor lee todas las particiones ══ -->
+  <rect x="639" y="154" width="482" height="190" rx="16" fill="#3A93D0" opacity=".28"/>
+  <g filter="url(#ilu-poda-de-particiones-sombra)">
+    <g>
+      <rect x="647" y="176" width="46" height="150" rx="7" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+      <path d="M647 200V183Q647 176 654 176H686Q693 176 693 183V200Z" fill="#00417B"/>
+      <rect x="657" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <rect x="678" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <g fill="#3A93D0"><rect x="656" y="214" width="28" height="8" rx="4"/><rect x="656" y="235" width="28" height="8" rx="4"/><rect x="656" y="256" width="28" height="8" rx="4"/><rect x="656" y="277" width="28" height="8" rx="4"/><rect x="656" y="298" width="28" height="8" rx="4"/></g>
+    </g>
+    <g>
+      <rect x="707" y="176" width="46" height="150" rx="7" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+      <path d="M707 200V183Q707 176 714 176H746Q753 176 753 183V200Z" fill="#00417B"/>
+      <rect x="717" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <rect x="738" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <g fill="#3A93D0"><rect x="716" y="214" width="28" height="8" rx="4"/><rect x="716" y="235" width="28" height="8" rx="4"/><rect x="716" y="256" width="28" height="8" rx="4"/><rect x="716" y="277" width="28" height="8" rx="4"/><rect x="716" y="298" width="28" height="8" rx="4"/></g>
+    </g>
+    <g>
+      <rect x="767" y="176" width="46" height="150" rx="7" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+      <path d="M767 200V183Q767 176 774 176H806Q813 176 813 183V200Z" fill="#00417B"/>
+      <rect x="777" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <rect x="798" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <g fill="#3A93D0"><rect x="776" y="214" width="28" height="8" rx="4"/><rect x="776" y="235" width="28" height="8" rx="4"/><rect x="776" y="256" width="28" height="8" rx="4"/><rect x="776" y="277" width="28" height="8" rx="4"/><rect x="776" y="298" width="28" height="8" rx="4"/></g>
+    </g>
+    <g>
+      <rect x="827" y="176" width="46" height="150" rx="7" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+      <path d="M827 200V183Q827 176 834 176H866Q873 176 873 183V200Z" fill="#00417B"/>
+      <rect x="837" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <rect x="858" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <g fill="#3A93D0"><rect x="836" y="214" width="28" height="8" rx="4"/><rect x="836" y="235" width="28" height="8" rx="4"/><rect x="836" y="256" width="28" height="8" rx="4"/><rect x="836" y="277" width="28" height="8" rx="4"/><rect x="836" y="298" width="28" height="8" rx="4"/></g>
+    </g>
+    <g>
+      <rect x="887" y="176" width="46" height="150" rx="7" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+      <path d="M887 200V183Q887 176 894 176H926Q933 176 933 183V200Z" fill="#00417B"/>
+      <rect x="897" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <rect x="918" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <g fill="#3A93D0"><rect x="896" y="214" width="28" height="8" rx="4"/><rect x="896" y="235" width="28" height="8" rx="4"/><rect x="896" y="256" width="28" height="8" rx="4"/><rect x="896" y="277" width="28" height="8" rx="4"/><rect x="896" y="298" width="28" height="8" rx="4"/></g>
+    </g>
+    <g>
+      <rect x="947" y="176" width="46" height="150" rx="7" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+      <path d="M947 200V183Q947 176 954 176H986Q993 176 993 183V200Z" fill="#00417B"/>
+      <rect x="957" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <rect x="978" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <g fill="#3A93D0"><rect x="956" y="214" width="28" height="8" rx="4"/><rect x="956" y="235" width="28" height="8" rx="4"/><rect x="956" y="256" width="28" height="8" rx="4"/><rect x="956" y="277" width="28" height="8" rx="4"/><rect x="956" y="298" width="28" height="8" rx="4"/></g>
+    </g>
+    <g>
+      <rect x="1007" y="176" width="46" height="150" rx="7" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+      <path d="M1007 200V183Q1007 176 1014 176H1046Q1053 176 1053 183V200Z" fill="#00417B"/>
+      <rect x="1017" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <rect x="1038" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <g fill="#3A93D0"><rect x="1016" y="214" width="28" height="8" rx="4"/><rect x="1016" y="235" width="28" height="8" rx="4"/><rect x="1016" y="256" width="28" height="8" rx="4"/><rect x="1016" y="277" width="28" height="8" rx="4"/><rect x="1016" y="298" width="28" height="8" rx="4"/></g>
+    </g>
+    <g>
+      <rect x="1067" y="176" width="46" height="150" rx="7" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+      <path d="M1067 200V183Q1067 176 1074 176H1106Q1113 176 1113 183V200Z" fill="#00417B"/>
+      <rect x="1077" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <rect x="1098" y="169" width="5" height="15" rx="2.5" fill="#132B41"/>
+      <g fill="#3A93D0"><rect x="1076" y="214" width="28" height="8" rx="4"/><rect x="1076" y="235" width="28" height="8" rx="4"/><rect x="1076" y="256" width="28" height="8" rx="4"/><rect x="1076" y="277" width="28" height="8" rx="4"/><rect x="1076" y="298" width="28" height="8" rx="4"/></g>
+    </g>
+  </g>
+  <g filter="url(#ilu-poda-de-particiones-sombra-ficha)"><rect x="818" y="62" width="124" height="54" rx="27" fill="#FFFFFF"/></g>
+  <path d="M840 77H866L856 89V101L850 97V89Z" fill="#00417B" stroke="#00417B" stroke-width="2" stroke-linejoin="round"/>
+  <g>
+    <path d="M888 78H902L918 94L906 106L888 90Z" fill="#FFFFFF" stroke="#00417B" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="895.5" cy="85.5" r="3" fill="#00417B"/>
+  </g>
+  <g fill="none" stroke="#00417B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M880 120V146"/>
+    <path d="M871 138l9 10l9 -10"/>
+  </g>
+
+  <!-- Los rótulos: las palabras del DI -->
+  <g font-family="Manrope, system-ui, sans-serif" font-size="17" font-weight="600" fill="#132B41" text-anchor="middle">
+    <text x="320" y="46">filtra por un rango de fechas</text>
+    <text x="880" y="46">filtra por producto</text>
+    <text x="320" y="386">solo las particiones del rango</text>
+    <text x="880" y="386">todas las particiones</text>
+  </g>
+</svg>

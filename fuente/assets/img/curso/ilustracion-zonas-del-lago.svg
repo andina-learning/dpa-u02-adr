@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img"
+     aria-label="Tres tarjetas en fila unidas por una línea punteada que avanza de izquierda a derecha. La primera, con el rótulo «zona cruda», guarda piezas distintas y desordenadas: una señal, unos renglones de texto, una imagen, una tabla y unos registros. La segunda, con el rótulo «zona curada», tiene las piezas iguales y alineadas en una cuadrícula. La tercera, con el rótulo «zona de consumo», tiene dos tablas terminadas. Antes de cada tarjeta, la línea pasa por un marco amarillo que lleva encima una lista de comprobación.">
+  <!-- Ilustración de marca · Universidad Andina Virtual · dpa-u02-adr · tema 1 (cuerpo · 1.1, párrafo del lago de datos)
+       Concepto (DI): «La organización habitual por zonas ―una zona cruda que conserva el dato tal como llegó, una zona
+       curada con datos limpios y conformados, y una zona de consumo con conjuntos listos para el negocio― existe
+       precisamente para evitar esa degradación, y funciona solo si cada zona tiene reglas de entrada explícitas.»
+       Único amarillo: las tres entradas con su lista (las reglas de entrada explícitas de cada zona).
+       Rótulos literales del DI: «zona cruda», «zona curada», «zona de consumo».
+       Guion en insumos/ILUSTRACIONES-tema1.md. -->
+  <defs>
+    <linearGradient id="ilu-zonas-del-lago-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <filter id="ilu-zonas-del-lago-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" rx="18" fill="url(#ilu-zonas-del-lago-fondo)"/>
+
+  <!-- Las tres zonas -->
+  <g filter="url(#ilu-zonas-del-lago-sombra)" fill="#FFFFFF">
+    <rect x="123" y="64" width="280" height="240" rx="16"/>
+    <rect x="493" y="64" width="280" height="240" rx="16"/>
+    <rect x="863" y="64" width="280" height="240" rx="16"/>
+  </g>
+
+  <!-- El recorrido del dato, de una zona a la siguiente -->
+  <g fill="none" stroke="#00417B" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 7" opacity=".55">
+    <path d="M22 184 H104"/><path d="M411 184 H474"/><path d="M781 184 H844"/>
+  </g>
+  <g fill="none" stroke="#00417B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".75">
+    <path d="M104 175 l10 9 l-10 9"/><path d="M474 175 l10 9 l-10 9"/><path d="M844 175 l10 9 l-10 9"/>
+  </g>
+
+  <!-- ══ ÚNICO AMARILLO: la entrada de cada zona, con sus reglas explícitas ══ -->
+  <g>
+    <path d="M70 130 V150" stroke="#F0B443" stroke-width="5" stroke-linecap="round"/>
+    <rect x="53" y="150" width="34" height="68" rx="8" fill="none" stroke="#F0B443" stroke-width="7"/>
+    <rect x="45" y="62" width="50" height="68" rx="8" fill="#FFFFFF" stroke="#F0B443" stroke-width="5"/>
+    <g fill="none" stroke="#F0B443" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M54 80 l4 4 l7 -8"/><path d="M54 97 l4 4 l7 -8"/><path d="M54 114 l4 4 l7 -8"/>
+    </g>
+    <g stroke="#132B41" stroke-width="4" stroke-linecap="round" opacity=".28">
+      <path d="M72 81 H85"/><path d="M72 98 H82"/><path d="M72 115 H85"/>
+    </g>
+  </g>
+  <g>
+    <path d="M440 130 V150" stroke="#F0B443" stroke-width="5" stroke-linecap="round"/>
+    <rect x="423" y="150" width="34" height="68" rx="8" fill="none" stroke="#F0B443" stroke-width="7"/>
+    <rect x="415" y="62" width="50" height="68" rx="8" fill="#FFFFFF" stroke="#F0B443" stroke-width="5"/>
+    <g fill="none" stroke="#F0B443" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M424 80 l4 4 l7 -8"/><path d="M424 97 l4 4 l7 -8"/><path d="M424 114 l4 4 l7 -8"/>
+    </g>
+    <g stroke="#132B41" stroke-width="4" stroke-linecap="round" opacity=".28">
+      <path d="M442 81 H455"/><path d="M442 98 H452"/><path d="M442 115 H455"/>
+    </g>
+  </g>
+  <g>
+    <path d="M810 130 V150" stroke="#F0B443" stroke-width="5" stroke-linecap="round"/>
+    <rect x="793" y="150" width="34" height="68" rx="8" fill="none" stroke="#F0B443" stroke-width="7"/>
+    <rect x="785" y="62" width="50" height="68" rx="8" fill="#FFFFFF" stroke="#F0B443" stroke-width="5"/>
+    <g fill="none" stroke="#F0B443" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M794 80 l4 4 l7 -8"/><path d="M794 97 l4 4 l7 -8"/><path d="M794 114 l4 4 l7 -8"/>
+    </g>
+    <g stroke="#132B41" stroke-width="4" stroke-linecap="round" opacity=".28">
+      <path d="M812 81 H825"/><path d="M812 98 H822"/><path d="M812 115 H825"/>
+    </g>
+  </g>
+
+  <!-- ══ Zona cruda: el dato tal como llegó (telemetría, registros, texto, imágenes y tablas) ══ -->
+  <!-- telemetría -->
+  <path d="M150 116 l16 -20 l14 26 l16 -34 l14 24 l14 -12 l14 16" fill="none" stroke="#3A93D0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- texto -->
+  <g transform="translate(284 96) rotate(-8)" stroke="#9299A0" stroke-width="5" stroke-linecap="round">
+    <path d="M0 0 H86"/><path d="M0 16 H62"/><path d="M0 32 H76"/>
+  </g>
+  <!-- imágenes -->
+  <g transform="translate(152 158) rotate(8)">
+    <rect width="88" height="64" rx="8" fill="#FFFFFF" stroke="#00417B" stroke-width="5"/>
+    <path d="M10 54 l22 -24 l14 14 l10 -9 l22 19 z" fill="#3A93D0"/>
+    <circle cx="66" cy="20" r="7" fill="#00417B"/>
+  </g>
+  <!-- tablas -->
+  <g transform="translate(286 166) rotate(-7)">
+    <rect width="94" height="66" rx="8" fill="#FFFFFF" stroke="#132B41" stroke-width="5"/>
+    <path d="M0 22 H94 M0 44 H94 M32 0 V66 M63 0 V66" stroke="#132B41" stroke-width="3" opacity=".45"/>
+  </g>
+  <!-- registros -->
+  <g transform="translate(196 252) rotate(4)">
+    <g fill="#00417B"><circle cx="4" cy="0" r="4.5"/><circle cx="4" cy="16" r="4.5"/><circle cx="4" cy="32" r="4.5"/></g>
+    <g stroke="#9299A0" stroke-width="5" stroke-linecap="round"><path d="M18 0 H112"/><path d="M18 16 H84"/><path d="M18 32 H100"/></g>
+  </g>
+
+  <!-- ══ Zona curada: datos limpios y conformados ══ -->
+  <rect x="517" y="100" width="68" height="30" rx="8" fill="#00417B"/>
+  <rect x="599" y="100" width="68" height="30" rx="8" fill="#3A93D0" opacity=".55"/>
+  <rect x="681" y="100" width="68" height="30" rx="8" fill="#3A93D0" opacity=".55"/>
+  <rect x="517" y="146" width="68" height="30" rx="8" fill="#00417B"/>
+  <rect x="599" y="146" width="68" height="30" rx="8" fill="#3A93D0" opacity=".55"/>
+  <rect x="681" y="146" width="68" height="30" rx="8" fill="#3A93D0" opacity=".55"/>
+  <rect x="517" y="192" width="68" height="30" rx="8" fill="#00417B"/>
+  <rect x="599" y="192" width="68" height="30" rx="8" fill="#3A93D0" opacity=".55"/>
+  <rect x="681" y="192" width="68" height="30" rx="8" fill="#3A93D0" opacity=".55"/>
+  <rect x="517" y="238" width="68" height="30" rx="8" fill="#00417B"/>
+  <rect x="599" y="238" width="68" height="30" rx="8" fill="#3A93D0" opacity=".55"/>
+  <rect x="681" y="238" width="68" height="30" rx="8" fill="#3A93D0" opacity=".55"/>
+
+  <!-- ══ Zona de consumo: conjuntos listos para el negocio ══ -->
+  <g>
+    <rect x="895" y="86" width="216" height="88" rx="10" fill="#FFFFFF" stroke="#00417B" stroke-width="5"/>
+    <path d="M895 114 V96 a10 10 0 0 1 10 -10 H1101 a10 10 0 0 1 10 10 V114 Z" fill="#00417B"/>
+    <g stroke="#9299A0" stroke-width="5" stroke-linecap="round">
+      <path d="M913 134 H961"/><path d="M981 134 H1029"/><path d="M1049 134 H1093"/>
+      <path d="M913 154 H961"/><path d="M981 154 H1029"/><path d="M1049 154 H1093"/>
+    </g>
+  </g>
+  <g>
+    <rect x="895" y="196" width="216" height="88" rx="10" fill="#FFFFFF" stroke="#00417B" stroke-width="5"/>
+    <path d="M895 224 V206 a10 10 0 0 1 10 -10 H1101 a10 10 0 0 1 10 10 V224 Z" fill="#00417B"/>
+    <g stroke="#9299A0" stroke-width="5" stroke-linecap="round">
+      <path d="M913 244 H961"/><path d="M981 244 H1029"/><path d="M1049 244 H1093"/>
+      <path d="M913 264 H961"/><path d="M981 264 H1029"/><path d="M1049 264 H1093"/>
+    </g>
+  </g>
+
+  <!-- Las zonas, con las palabras del párrafo -->
+  <g font-family="Manrope, system-ui, sans-serif" font-size="17" font-weight="600" fill="#132B41" text-anchor="middle">
+    <text x="263" y="348">zona cruda</text>
+    <text x="633" y="348">zona curada</text>
+    <text x="1003" y="348">zona de consumo</text>
+  </g>
+</svg>
