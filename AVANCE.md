@@ -2,17 +2,6 @@
 
 Esta entrega es un avance: lo que sigue está detenido y llega en una entrega siguiente.
 
-## Huecos por llenar
-
-- `creditos.html`: número de la unidad
-- `creditos.html`: número y título de la unidad, de la portada del DI
-- `creditos.html`: cargo, literal de la sección «Créditos» del DI
-- `creditos.html`: persona, literal del DI
-- `creditos.html`: versión, literal del DI
-- `creditos.html`: año, del DI
-- `referencias.html`: número de la unidad
-- `referencias.html`: referencias en APA, literales del DI
-
 ## Textos alternos pendientes
 
 - `tema3.html`: 05_img_datosypersistenciaavanzada.webp: texto alterno provisional, pendiente del archivo de accesibilidad
